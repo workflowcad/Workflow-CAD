@@ -66,7 +66,7 @@ All commands below are run in **PowerShell** or **cmd** on the Windows machine. 
 ### 2.1 Get the code (and optionally the large benchmark files)
 
 ```powershell
-git clone https://github.com/<org>/Workflow-CAD.git
+git clone https://github.com/workflowcad/Workflow-CAD.git
 cd Workflow-CAD
 ```
 

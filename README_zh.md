@@ -62,7 +62,7 @@ Workflow-CAD/
 ### 2.1 获取代码（以及可选的大文件）
 
 ```powershell
-git clone https://github.com/<org>/Workflow-CAD.git
+git clone https://github.com/workflowcad/Workflow-CAD.git
 cd Workflow-CAD
 ```
 
