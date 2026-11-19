@@ -1,0 +1,29 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+workflow_cad/venv/
+workflow_cad/venv-occ/
+
+# evaluation outputs
+workflow_cad/runs/
+
+# C# build
+sw_service/bin/
+sw_service/obj/
+sw_service/packages/
+sw_service/.tools/
+.vs/
+*.user
+
+# large benchmark files distributed via Hugging Face
+benchmark/assembly/gold_parts/
+benchmark/text_to_part/references/
+
+# SolidWorks lock files
+~$*

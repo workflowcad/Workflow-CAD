@@ -1,0 +1,8 @@
+Required Notice: Copyright (c) 2026 The Workflow-CAD Authors
+
+The source code in this repository is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+The benchmark data in benchmark/ is licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (see benchmark/LICENSE).
+
+Third-party components are not redistributed: the SolidWorks service restores Xarial.XCad 0.8.3 (MIT License)
+from NuGet at build time, and SOLIDWORKS is commercial software that must be licensed separately.
