@@ -27,3 +27,6 @@ benchmark/text_to_part/references/
 
 # SolidWorks lock files
 ~$*
+
+# Hugging Face download cache
+benchmark/.cache/

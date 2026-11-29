@@ -31,7 +31,7 @@ Workflow-CAD/
 └── benchmark/                  Workflow-CAD-Bench（题面、rubric、图纸、参考 STEP、装配规格）
 ```
 
-较大的二进制文件（装配 track 的参考零件和参考装配体、text track 的参考 STEP）单独提供下载，见
+较大的二进制文件（装配 track 的参考零件和参考装配体、text track 的参考 STEP）发布在 [Hugging Face](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)，见
 [Benchmark 数据](#benchmark-数据)。
 
 ---
@@ -66,8 +66,8 @@ git clone https://github.com/workflowcad/Workflow-CAD.git
 cd Workflow-CAD
 ```
 
-text 和三视图 track 直接使用 `benchmark/` 即可。装配 track 的 `gold` 条件和装配阳性对照需要完整数据集：下载后合并到 `benchmark/`（见
-[Benchmark 数据](#benchmark-数据)），或者把环境变量 `WORKFLOW_CAD_BENCH` 指向解压出的 `Workflow-CAD-Bench-HF` 目录。
+text 和三视图 track 直接使用 `benchmark/` 即可。装配 track 的 `gold` 条件和装配阳性对照需要完整数据集：下载到 `benchmark/`（见
+[Benchmark 数据](#benchmark-数据)），或者下载到其他位置并把环境变量 `WORKFLOW_CAD_BENCH` 指向该目录。
 
 ### 2.2 构建 SolidWorks 服务
 
@@ -335,24 +335,25 @@ SolidWorks 中评测配合与运动，因此需要 SolidWorks 装配体。
 - `text_to_part/references/<split>/<case>.step`：100 道 text 题的参考实体（由评测器的参考构造函数导出）；
 - `assembly/gold_parts/`：50 个机构的参考零件（SLDPRT + STEP）、27 个参考装配体和 23 个 oracle 装配体（含别名与工具调用轨迹）。
 
-完整数据集打包为一个 zip 文件（`Workflow-CAD-Bench-HF.zip`，约 116 MB），下载地址：
-**https://cloud.tsinghua.edu.cn/f/183939e796df4cdda5fb/**
+完整数据集发布在 Hugging Face：**https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench**
 
-解压后合并到 `benchmark/`（已存在的文件内容相同，直接覆盖即可）：
+下载到 `benchmark/`（已存在的文件内容相同，会被直接覆盖）：
 
 ```powershell
-Expand-Archive Workflow-CAD-Bench-HF.zip -DestinationPath $env:TEMP\wfbench
-Copy-Item "$env:TEMP\wfbench\Workflow-CAD-Bench-HF\*" "<repo>\benchmark" -Recurse -Force
+workflow_cad\venv\Scripts\python.exe -m pip install -U huggingface_hub
+workflow_cad\venv\Scripts\hf.exe download fansunqi/Workflow-CAD-Bench --repo-type dataset --local-dir benchmark
 ```
 
-也可以把解压出的目录放在其他位置，并把 `WORKFLOW_CAD_BENCH` 设为该路径（例如写在 `workflow_cad\.env` 中）。
+也可以下载到其他位置，并把 `WORKFLOW_CAD_BENCH` 设为该目录（例如写在 `workflow_cad\.env` 中）。数据集页面说明了
+文件结构、每个 track 的 `tasks.jsonl` 索引（可用 `datasets.load_dataset("fansunqi/Workflow-CAD-Bench", "text_to_part")`
+等加载）以及如何只下载单个 track。
 
 ## 许可证
 
 仅限非商业用途。
 
 - 代码：[PolyForm Noncommercial License 1.0.0](LICENSE)（Required Notice: Copyright (c) 2026 The Workflow-CAD Authors，见 [NOTICE](NOTICE)）。
-- Benchmark 数据（`benchmark/` 及可下载的完整数据集）：[CC BY-NC 4.0](benchmark/LICENSE)。
+- Benchmark 数据（`benchmark/` 及 [Hugging Face 数据集](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)）：[CC BY-NC 4.0](benchmark/LICENSE)。
 
 SOLIDWORKS 是商业软件，需另行获得授权；Xarial.XCad（MIT）在构建时从 NuGet 还原，不随本仓库分发。
 

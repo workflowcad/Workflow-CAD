@@ -35,7 +35,7 @@ Workflow-CAD/
 ```
 
 Large binary benchmark files (reference parts and reference assemblies for the assembly track, reference STEP
-files of the text track) are distributed as a separate download, see [Benchmark data](#benchmark-data).
+files of the text track) are distributed on [Hugging Face](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench), see [Benchmark data](#benchmark-data).
 
 ---
 
@@ -71,8 +71,8 @@ cd Workflow-CAD
 ```
 
 The text and three-view tracks run directly from `benchmark/`. For the `gold` assembly condition and the
-assembly positive controls, download the full dataset and copy it into `benchmark/` (see [Benchmark data](#benchmark-data)), or point
-`WORKFLOW_CAD_BENCH` at the extracted `Workflow-CAD-Bench-HF` folder.
+assembly positive controls, download the full dataset into `benchmark/` (see [Benchmark data](#benchmark-data)), or point
+`WORKFLOW_CAD_BENCH` at a separate download.
 
 ### 2.2 Build the SolidWorks service
 
@@ -365,25 +365,26 @@ assembly specifications/rubrics. The complete dataset, including
 - `assembly/gold_parts/`: reference parts (SLDPRT + STEP) of the 50 mechanisms, 27 reference assemblies and
   23 oracle assemblies with aliases and tool-call trajectories,
 
-can be downloaded as one zip file (`Workflow-CAD-Bench-HF.zip`, about 116 MB):
-**https://cloud.tsinghua.edu.cn/f/183939e796df4cdda5fb/**
+is available on Hugging Face: **https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench**
 
-Extract it and merge it into `benchmark/` (files that already exist are identical):
+Download it into `benchmark/` (files that already exist are identical and are overwritten):
 
 ```powershell
-Expand-Archive Workflow-CAD-Bench-HF.zip -DestinationPath $env:TEMP\wfbench
-Copy-Item "$env:TEMP\wfbench\Workflow-CAD-Bench-HF\*" "<repo>\benchmark" -Recurse -Force
+workflow_cad\venv\Scripts\python.exe -m pip install -U huggingface_hub
+workflow_cad\venv\Scripts\hf.exe download fansunqi/Workflow-CAD-Bench --repo-type dataset --local-dir benchmark
 ```
 
-Alternatively, keep the extracted folder elsewhere and set `WORKFLOW_CAD_BENCH` to its path
-(e.g. in `workflow_cad\.env`).
+Alternatively, download it elsewhere and set `WORKFLOW_CAD_BENCH` to that folder (e.g. in `workflow_cad\.env`).
+The dataset card describes the file layout, the `tasks.jsonl` index of each track (loadable with
+`datasets.load_dataset("fansunqi/Workflow-CAD-Bench", "text_to_part" | "three_view" | "assembly")`) and how to
+download a single track.
 
 ## License
 
 Non-commercial use only.
 
 - Code: [PolyForm Noncommercial License 1.0.0](LICENSE) (Required Notice: Copyright (c) 2026 The Workflow-CAD Authors, see [NOTICE](NOTICE)).
-- Benchmark data (`benchmark/` and the downloadable full dataset): [CC BY-NC 4.0](benchmark/LICENSE).
+- Benchmark data (`benchmark/` and the [Hugging Face dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)): [CC BY-NC 4.0](benchmark/LICENSE).
 
 SOLIDWORKS is commercial software and must be licensed separately; Xarial.XCad (MIT) is restored from NuGet at build time.
 
