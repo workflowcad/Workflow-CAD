@@ -4,7 +4,7 @@
 
 **Paper:** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [Dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-[中文说明](README_zh.md)
+[中文说明](README_zh.md) · [WeChat group](#community)
 
 **Workflow-CAD** is a closed-loop agentic CAD modeling system that drives native **SolidWorks**. Its action
 space is not atomic API calls but *engineer-level workflows* mined from large collections of feature trees and
@@ -388,6 +388,14 @@ Alternatively, download it elsewhere and set `WORKFLOW_CAD_BENCH` to that folder
 The dataset card describes the file layout, the `tasks.jsonl` index of each track (loadable with
 `datasets.load_dataset("fansunqi/Workflow-CAD-Bench", "text_to_part" | "three_view" | "assembly")`) and how to
 download a single track.
+
+## Community
+
+Everyone interested in agentic CAD modeling is welcome to join our WeChat group (scan the QR code below with WeChat).
+WeChat group QR codes expire after 7 days; if this one has expired, please find the latest one on the
+[project page](https://workflowcad.github.io).
+
+<img src="assets/wechat_group.jpg" alt="WeChat group: Workflow-CAD community" width="260">
 
 ## License
 

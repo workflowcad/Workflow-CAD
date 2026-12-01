@@ -4,7 +4,7 @@
 
 **论文：** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [数据集](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-[English](README.md)
+[English](README.md) · [微信交流群](#交流群)
 
 **Workflow-CAD** 是一个闭环的智能体 CAD 建模系统，直接驱动原生 **SolidWorks**。它的动作空间不是原子 API
 调用，而是从大量特征树和装配关系中挖掘出来的**工程师级 workflow**。每个 workflow 都会解析语义几何引用，把统一的
@@ -355,6 +355,13 @@ workflow_cad\venv\Scripts\hf.exe download fansunqi/Workflow-CAD-Bench --repo-typ
 也可以下载到其他位置，并把 `WORKFLOW_CAD_BENCH` 设为该目录（例如写在 `workflow_cad\.env` 中）。数据集页面说明了
 文件结构、每个 track 的 `tasks.jsonl` 索引（可用 `datasets.load_dataset("fansunqi/Workflow-CAD-Bench", "text_to_part")`
 等加载）以及如何只下载单个 track。
+
+## 交流群
+
+欢迎对智能体 CAD 建模感兴趣的朋友加入微信群聊（用微信扫描下方二维码）。微信群二维码 7 天后失效，如已过期，请在
+[项目主页](https://workflowcad.github.io)获取最新的二维码。
+
+<img src="assets/wechat_group.jpg" alt="微信群聊：Workflow-CAD 社区" width="260">
 
 ## 许可证
 
