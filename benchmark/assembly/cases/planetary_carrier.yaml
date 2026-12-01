@@ -8,37 +8,54 @@ parts:
   prompt: |
     创建箱体板：在 front_plane 上画矩形，X 从 -60 到 60 mm，Y 从 -60 到 60 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the housing plate: on front_plane draw a rectangle with X from -60 to 60 mm and Y from -60 to 60 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm. Do not shell.
 - id: pc_input_shaft
   extra_tools: []
   prompt: |
     创建输入轴：直径 10 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the input shaft: a cylinder 10 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: pc_output_shaft
   extra_tools: []
   prompt: |
     创建输出轴：直径 10 mm、长 20 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the output shaft: a cylinder 10 mm in diameter and 20 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: pc_sun
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: pc_planet
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 18，压力角 30°，齿宽 8 mm，轴孔直径 6 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 18 teeth, pressure angle 30°, face width 8 mm, bore diameter 6 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: pc_ring
   extra_tools:
   - internal_gear
   prompt: |
     创建渐开线内齿圈，模数 2 mm，齿数 48，压力角 30°，齿宽 8 mm，外径 106 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 internal_gear。
+  prompt_en: |
+    Create an involute internal ring gear: module 2 mm, 48 teeth, pressure angle 30°, face width 8 mm, outer diameter 106 mm, axis along Z, extruded from Z=0 toward +Z. Prefer internal_gear.
 - id: pc_carrier
   extra_tools: []
   prompt: |
     创建行星架：外径 76 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(30,0) 直径 6 mm。
+  prompt_en: |
+    Create the planet carrier: a disk with outer diameter 76 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (30,0) diameter 6 mm.
 - id: pc_planet_pin
   extra_tools: []
   prompt: |
     创建行星轮销：直径 6 mm、长 14 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the planet pin: a cylinder 6 mm in diameter and 14 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   frame: pc_frame
   ring: pc_ring
@@ -58,6 +75,15 @@ assembly:
       同时与 sun 外啮合、与 ring 内啮合（模数 2，中心距 30）。
     - 传动比 5：input_shaft 转 5 圈，carrier 同向转 1 圈。各齿轮互不穿模，啮合齿相位要对上。
     对 input_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a single-stage planetary reducer (ring fixed, carrier output). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], main bearing hole (0,0) of diameter 10. The 48-tooth internal ring gear ring is fixed on frame, coaxial with the main bearing hole (z∈[8,16]).
+    - input_shaft passes through the main bearing hole and rotates about Z (z∈[-10,16]); the 12-tooth sun is fixed on it (z∈[8,16]).
+    - output_shaft is coaxial with the main bearing hole and rotates about Z (z∈[16,36]); the center hole of carrier is fixed on output_shaft (z∈[16,22]).
+    - planet_pin is fixed in the 6 mm offset hole of carrier and extends toward −Z (z∈[8,22]); the 18-tooth planet fits on planet_pin and rotates (z∈[8,16]),
+      meshing externally with sun and internally with ring at the same time (module 2, center distance 30).
+    - Ratio 5: when input_shaft turns 5 revolutions, carrier turns 1 revolution in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: input_shaft
   sweep_deg: 360

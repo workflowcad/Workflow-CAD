@@ -8,37 +8,57 @@ parts:
   prompt: |
     创建底板：在 front_plane 上画矩形，X 从 -30 到 130 mm，Y 从 -80 到 130 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 8 mm，(40,0) 直径 8 mm。不要抽壳。
+  prompt_en: |
+    Create the bottom plate: on front_plane draw a rectangle with X from -30 to 130 mm and Y from -80 to 130 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 8 mm, (40,0) diameter 8 mm. Do not shell.
 - id: pl_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (40,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=40 处直径 6 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (40,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=40 diameter 6 mm.
 - id: pl_long
   extra_tools: []
   prompt: |
     创建长杆：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (100,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=100 处直径 6 mm。
+  prompt_en: |
+    Create the long link: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (100,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=100 diameter 6 mm.
 - id: pl_side
   extra_tools: []
   prompt: |
     创建菱形边：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=50 处直径 6 mm。
+  prompt_en: |
+    Create the rhombus link: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=50 diameter 6 mm.
 - id: pl_o_pin
   extra_tools: []
   prompt: |
     创建机架销：直径 8 mm、长 20 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the frame pin: a cylinder 8 mm in diameter and 20 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: pl_c_pin
   extra_tools: []
   prompt: |
     创建曲柄轴：直径 8 mm、长 14 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crank shaft: a cylinder 8 mm in diameter and 14 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: pl_pin18
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 18 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 18 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: pl_pen
   extra_tools: []
   prompt: |
     创建笔：直径 6 mm、长 24 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the pen: a cylinder 6 mm in diameter and 24 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   frame: pl_frame
   o_pin: pl_o_pin
@@ -65,6 +85,16 @@ assembly:
     - 菱形四边（长 50）：qb（z∈[14,20]）连 Q—B，qd（z∈[20,26]）连 Q—D，原点孔都在 Q；bp（z∈[20,26]）原点孔在 B，dp（z∈[8,14]）原点孔在 D。
     - p_pin（笔）固定在 dp 的另一孔里（z∈[8,32]），bp 的另一孔也套在 p_pin 上，记为 P。
     - 曲柄转角这 1 个自由度保持自由（整机活动度 1），不要固定。各件互不穿模，装好后保存。
+  prompt_en: |
+    Assemble a Peaucellier–Lipkin straight-line linkage: the inversor turns the circular arc of the crank end point into a straight line at the pen tip, which always stays on the vertical line x=93.75. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Frame hinge hole O=(0,0) and crank shaft hole C=(40,0), diameter 8.
+    - o_pin is fixed in hole O (z∈[0,20]); c_pin is fixed in hole C (z∈[0,14]).
+    - The 8 mm hole of crank (length 40) fits on c_pin and rotates (z∈[8,14]); q_pin is fixed in the 6 mm hole of crank (z∈[8,26]); call this point Q.
+    - The 8 mm origin holes of ob and od (length 100) both fit on o_pin and rotate: ob at z∈[8,14], od at z∈[14,20]; b_pin and d_pin are fixed in the 6 mm holes of ob and od respectively (z∈[8,26]),
+      called B and D. B is on the left of line OQ (the counterclockwise side) and D on the right.
+    - The four rhombus sides (length 50): qb (z∈[14,20]) connects Q—B and qd (z∈[20,26]) connects Q—D, both with their origin holes at Q; bp (z∈[20,26]) has its origin hole at B, and dp (z∈[8,14]) at D.
+    - p_pin (the pen) is fixed in the other hole of dp (z∈[8,32]), and the other hole of bp also fits on p_pin; call it P.
+    - Keep the 1 degree of freedom of the crank rotation free (mobility 1 for the whole linkage); do not fix it. No parts may interfere. Save when assembled.
 motion:
   mode: poses
   frame: frame

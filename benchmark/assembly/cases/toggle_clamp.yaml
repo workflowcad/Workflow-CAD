@@ -8,33 +8,51 @@ parts:
   prompt: |
     创建底座板：在 front_plane 上画矩形，X 从 -30 到 90 mm，Y 从 -40 到 30 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 6 mm，(60,-20) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the base plate: on front_plane draw a rectangle with X from -30 to 90 mm and Y from -40 to 30 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm, (60,-20) diameter 6 mm. Do not shell.
 - id: tc_arm
   extra_tools: []
   prompt: |
     创建压臂：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (100,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=30 处直径 6 mm。
+  prompt_en: |
+    Create the clamp arm: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (100,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=30 diameter 6 mm.
 - id: tc_handle
   extra_tools: []
   prompt: |
     创建手柄：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (80,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=25 处直径 6 mm。
+  prompt_en: |
+    Create the handle: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (80,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=25 diameter 6 mm.
 - id: tc_link
   extra_tools: []
   prompt: |
     创建连杆：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (40,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=40 处直径 6 mm。
+  prompt_en: |
+    Create the link: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (40,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=40 diameter 6 mm.
 - id: tc_pin14
   extra_tools: []
   prompt: |
     创建压臂销：直径 6 mm、长 14 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the clamp arm pin: a cylinder 6 mm in diameter and 14 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tc_pin26
   extra_tools: []
   prompt: |
     创建手柄销：直径 6 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the handle pin: a cylinder 6 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tc_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   base: tc_base
   arm: tc_arm
@@ -53,6 +71,14 @@ assembly:
     - link 两端孔分别套在 pin_j、pin_k 上（z∈[14,20]）。压臂 30、连杆 40、手柄 25、机架 63.25，
       连杆与压臂的铰点 J 在 A、K 连线的上方（+Y 侧）。
     - 机构活动度 1，不要固定角度。各件互不穿模，装好后保存。
+  prompt_en: |
+    Assemble a toggle clamp (four-bar linkage: clamp arm, link, handle). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8], clamp-arm hinge hole (0,0), handle hinge hole (60,-20).
+    - pin_a is fixed in the (0,0) hole (z∈[0,14]), and the origin hole of arm fits on it and rotates (z∈[8,14]); pin_j is fixed in the X=30 hole of arm (z∈[8,20]).
+    - pin_h is fixed in the (60,-20) hole (z∈[0,26]), and the origin hole of handle fits on it and rotates (z∈[20,26]); pin_k is fixed in the X=25 hole of handle (z∈[14,26]).
+    - The two end holes of link fit on pin_j and pin_k respectively (z∈[14,20]). Clamp arm 30, link 40, handle 25, ground link 63.25;
+      the hinge point J between the link and the clamp arm is above the line through A and K (+Y side).
+    - The mechanism has mobility 1; do not fix any angle. No parts may interfere. Save when assembled.
 motion:
   mode: poses
   frame: base

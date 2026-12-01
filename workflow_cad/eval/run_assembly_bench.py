@@ -42,8 +42,14 @@ RECIPES = ROOT / "planner" / "skills" / "recipes"
 WORKFLOW = "v3"
 
 
-def part_workflow_metadata(view_tool: bool, compact_context: bool = False) -> dict:
-    return {"version": "L1_v2", "view_tool": bool(view_tool), "compact_context": bool(compact_context)}
+# --lang → 测例 yaml 中的题面字段；中文是论文协议使用的原文，英文是逐句翻译（eval/assembly/prompts_en.yaml）
+PROMPT_FIELDS = {"zh": "prompt", "en": "prompt_en"}
+PART_LIST_HEADER = {"zh": "零件文件（角色名: SLDPRT 绝对路径）：", "en": "Part files (role: absolute SLDPRT path):"}
+
+
+def part_workflow_metadata(view_tool: bool, compact_context: bool = False, lang: str = "zh") -> dict:
+    return {"version": "L1_v2", "view_tool": bool(view_tool), "compact_context": bool(compact_context),
+            "prompt_lang": lang}
 
 
 def assembly_workflow_metadata(view_tool: bool, compact_context: bool = False,
@@ -279,10 +285,11 @@ def generate_part(
     resume: bool = False,
     view_tool: bool = True,
     compact_context: bool = False,
+    lang: str = "zh",
 ) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     result_path, checkpoint = dest.with_suffix(".result.json"), dest.with_suffix(".checkpoint.json")
-    part_workflow = part_workflow_metadata(view_tool, compact_context)
+    part_workflow = part_workflow_metadata(view_tool, compact_context, lang)
     if resume and result_path.is_file():
         previous = json.loads(result_path.read_text(encoding="utf-8"))
         if previous.get("part_workflow") != part_workflow:
@@ -317,7 +324,7 @@ def generate_part(
             _openai(), model, session, max_llm_calls=max_llm_calls, extra_tools=extra,
             reasoning_effort=reasoning_effort, stream=True, checkpoint_path=checkpoint,
             view_tool=view_tool, log=log, compact_context=compact_context,
-        ).run(spec["prompt"], resume=resume)
+        ).run(spec[PROMPT_FIELDS[lang]], resume=resume)
         artifacts = {}
         try:
             requests.post(f"{sw}/api/export-step", json={"stepPath": str(step)}, timeout=120)
@@ -382,6 +389,7 @@ def _assemble(
     view_tool: bool = True,
     compact_context: bool = False,
     speed_optimizations: bool = False,
+    lang: str = "zh",
 ) -> dict:
     from planner.assembly_workflow.agent import AssemblyAgent
     from planner.assembly_workflow.session import AssemblySession
@@ -400,7 +408,8 @@ def _assemble(
     )
     session.start_assembly(str(dest))
     listing = "\n".join(f"- {role}: {path}" for role, path in parts.items())
-    goal = _recipes() + "\n\n" + case["assembly"]["prompt"] + "\n\n零件文件（角色名: SLDPRT 绝对路径）：\n" + listing
+    goal = (_recipes() + "\n\n" + case["assembly"][PROMPT_FIELDS[lang]] + "\n\n" + PART_LIST_HEADER[lang] + "\n"
+            + listing)
     started = time.perf_counter()
 
     def log(line: str) -> None:
@@ -535,7 +544,7 @@ def run_condition(case: dict, condition: str, repeat: int, args, resume: bool = 
             result = generate_part(
                 spec, dest, sw=args.sw, model=args.model, max_llm_calls=args.max_part_calls,
                 reasoning_effort=args.reasoning_effort, resume=resume,
-                view_tool=args.view_tool, compact_context=args.compact_context,
+                view_tool=args.view_tool, compact_context=args.compact_context, lang=args.lang,
             )
             skipped = bool((result.get("grade") or {}).get("skipped"))
             print(
@@ -574,7 +583,7 @@ def run_condition(case: dict, condition: str, repeat: int, args, resume: bool = 
                 sw=args.sw, model=args.model, max_llm_calls=budget,
                 max_tokens=args.asm_max_tokens, reasoning_effort=args.reasoning_effort, resume=resume,
                 view_tool=args.view_tool, compact_context=args.asm_compact_context,
-                speed_optimizations=args.asm_speed_optimizations,
+                speed_optimizations=args.asm_speed_optimizations, lang=args.lang,
             )
         except Exception as exc:  # SolidWorks 已经死掉时连新建装配体都会失败
             assembly = {"status": "infra_exception", "infra_error": f"{type(exc).__name__}: {exc}",
@@ -712,6 +721,9 @@ def main() -> None:
                         help="关闭增量状态缓存、快速运动预检、安全批处理和保守早停（不是论文协议）")
     parser.add_argument("--reasoning-effort", choices=("none", "minimal", "low", "medium", "high", "xhigh"),
                         default="medium", help="sent on every part and assembly agent call (paper protocol: medium)")
+    parser.add_argument("--lang", choices=sorted(PROMPT_FIELDS), default="zh",
+                        help="prompt language: zh = original Chinese prompts (paper protocol), en = English translation; "
+                             "results in different languages are not directly comparable")
     parser.add_argument("--no-reasoning-effort", action="store_true",
                         help="do not send reasoning_effort (provider does not support it)")
     parser.add_argument("--name", help="run name; outputs go to runs/<name>.json and runs/<name>/ "
@@ -748,8 +760,8 @@ def main() -> None:
     if "e2e" in conditions and not _occ_available():
         parser.error(f"e2e 条件要在建模时给零件打分才能决定是否装配，但当前环境和 {OCC_PYTHON} 都没有 OCC；"
                      "改用 --condition gen")
-    part_workflow = part_workflow_metadata(args.view_tool, args.compact_context)
-    protocol_keys = ("model", "reasoning_effort", "asm_max_tokens", "view_tool", "compact_context",
+    part_workflow = part_workflow_metadata(args.view_tool, args.compact_context, args.lang)
+    protocol_keys = ("model", "lang", "reasoning_effort", "asm_max_tokens", "view_tool", "compact_context",
                      "asm_compact_context", "asm_speed_optimizations")
     rows = []
     if args.resume and args.output.is_file():
@@ -792,7 +804,6 @@ def main() -> None:
                          for cid in sorted({r["case_id"] for r in rows})},
             "results": rows,
             **{key: getattr(args, key) for key in protocol_keys},
-            "prompt_lang": "zh",
             "part_workflow": part_workflow,
             "assembly_workflow": assembly_workflow_metadata(
                 args.view_tool, args.asm_compact_context, args.asm_speed_optimizations,

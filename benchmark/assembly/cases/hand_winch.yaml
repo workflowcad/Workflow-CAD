@@ -8,37 +8,55 @@ parts:
   prompt: |
     创建支架板：在 front_plane 上画矩形，X 从 -30 到 80 mm，Y 从 -40 到 40 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(48,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the bracket plate: on front_plane draw a rectangle with X from -30 to 80 mm and Y from -40 to 40 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (48,0) diameter 10 mm. Do not shell.
 - id: hw_handle_shaft
   extra_tools: []
   prompt: |
     创建摇把轴：直径 10 mm、长 30 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crank handle shaft: a cylinder 10 mm in diameter and 30 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: hw_drum_shaft
   extra_tools: []
   prompt: |
     创建卷筒轴：直径 10 mm、长 56 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the drum shaft: a cylinder 10 mm in diameter and 56 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: hw_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: hw_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 36，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 36 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: hw_handle
   extra_tools: []
   prompt: |
     创建摇把：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (40,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=40 处直径 6 mm。
+  prompt_en: |
+    Create the crank handle: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (40,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=40 diameter 6 mm.
 - id: hw_knob
   extra_tools: []
   prompt: |
     创建手柄：直径 6 mm、长 30 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the handle: a cylinder 6 mm in diameter and 30 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: hw_drum
   extra_tools: []
   prompt: |
     创建卷筒：外径 40 mm、厚 40 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。
+  prompt_en: |
+    Create the drum: a disk with outer diameter 40 mm and thickness 40 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm.
 gold_roles:
   frame: hw_frame
   handle_shaft: hw_handle_shaft
@@ -57,6 +75,14 @@ assembly:
     - drum_shaft 穿过 (48,0) 孔绕 Z 转动（z∈[0,56]）；36 齿 gear（z∈[8,16]）与 drum（z∈[16,56]）都固定在 drum_shaft 上。
     - pinion 与 gear 外啮合（模数 2，中心距 48），卷筒转速为摇把的 1/3、反向。各齿轮互不穿模，啮合齿相位要对上。
     对 handle_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a hand winch (the crank handle drives the drum through a 12/36 gear reduction). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], bearing holes at (0,0) and (48,0).
+    - handle_shaft passes through the (0,0) hole and rotates about Z (z∈[-14,16]); the 12-tooth pinion (z∈[8,16]) is fixed on it;
+      behind the plate, the 10 mm hole of handle is fixed on handle_shaft (z∈[-14,-8]), and knob is fixed in the 6 mm hole of handle, extending toward −Z (z∈[-44,-14]).
+    - drum_shaft passes through the (48,0) hole and rotates about Z (z∈[0,56]); the 36-tooth gear (z∈[8,16]) and drum (z∈[16,56]) are both fixed on drum_shaft.
+    - pinion meshes externally with gear (module 2, center distance 48); the drum turns at 1/3 of the handle speed, in the opposite direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on handle_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: handle_shaft
   sweep_deg: 360

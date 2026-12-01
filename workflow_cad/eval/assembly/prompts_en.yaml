@@ -1,0 +1,896 @@
+# English prompts of the motion-aware assembly track (source of `prompt_en` in benchmark/assembly/cases/*.yaml).
+#
+# The Chinese prompts are the originals used in the paper; these are sentence-by-sentence translations that keep
+# every number, coordinate, role name and tool name unchanged (checked by `python -m eval.assembly.prompts_en check`).
+#   labels      Chinese part labels used by the templated part prompts of bench_cases.py / bench_cases2.py
+#   parts       hand-written part prompts of the 7 core cases
+#   assembly    assembly prompts of all 50 cases (keyed by case file name)
+
+labels:
+  λ 连杆: λ coupler
+  三角板: triangle plate
+  上三角边 b: upper triangle side b
+  上三角边 d: upper triangle side d
+  上摆臂: upper control arm
+  上肘杆: upper toggle link
+  上连杆 j: upper link j
+  上铰销: upper hinge pin
+  下摆臂: lower control arm
+  下摇杆 c: lower rocker c
+  下肘杆: lower toggle link
+  下连杆 k: lower link k
+  丝杠: lead screw
+  中心柱: center post
+  中心立轴: center spindle
+  中心轴: center shaft
+  中节指骨: middle phalanx
+  中间轴: intermediate shaft
+  主刮臂: primary wiper arm
+  主动摆杆: driving lever
+  主动臂: driving arm
+  主动轴: drive shaft
+  主臂: main boom
+  主臂根销: boom root pin
+  主轴: main shaft
+  主连杆: master rod
+  主连杆法兰: master rod flange
+  主销: kingpin
+  从动摆杆: driven lever
+  从动臂: driven arm
+  从动轴: driven shaft
+  传动轴: transmission shaft
+  偏心臂: eccentric arm
+  偏心轴: eccentric shaft
+  偏心销: eccentric pin
+  凸轮: cam
+  凸轮轴: camshaft
+  分轮轴: minute arbor
+  分针: minute hand
+  刮臂支销: wiper arm pivot pin
+  前桥板: front axle plate
+  剪叉臂: scissor arm
+  副刮臂: secondary wiper arm
+  副连杆: articulated rod
+  动臂: boom
+  动臂销: boom pin
+  十字滑块: cross slider
+  升降平台: lift platform
+  升降杆: quill
+  半联轴器: coupling hub
+  卷筒: drum
+  卷筒轴: drum shaft
+  压头: press ram
+  压臂: clamp arm
+  压臂销: clamp arm pin
+  右指: right finger
+  叶片: blade
+  叶片轴: blade pivot
+  叶片销: blade pin
+  吊钩: hook
+  地球: earth
+  地球轴: earth axle
+  塔身板: tower plate
+  大臂: main arm
+  夹爪底座: gripper base
+  导杆: guide rod
+  小臂: forearm
+  小齿轮轴: pinion shaft
+  左指: left finger
+  平台: platform
+  床身板: bed plate
+  底座: base
+  底座板: base plate
+  底座销: base pin
+  底板: bottom plate
+  底铰销: bottom hinge pin
+  惰轮轴: idler axle
+  惰轮销: idler pin
+  扇罩: fan head
+  手柄: handle
+  手柄销: handle pin
+  手轮: handwheel
+  拉杆: tie rod
+  拉杆 120: tie rod 120
+  拉杆根销: tie rod root pin
+  拉杆销: tie rod pin
+  指关节轴: finger joint pin
+  指板: finger plate
+  掌指关节轴: knuckle joint pin
+  掌板: palm plate
+  搅拌头: beater
+  摆杆: lever
+  摆杆扶手: swing arm with handlebar
+  摆杆轴: lever pivot
+  摇头轴: oscillation pivot
+  摇把: crank handle
+  摇把轴: crank handle shaft
+  摇杆: rocker
+  摇杆支销: rocker pivot pin
+  摇杆轴: rocker pivot
+  支架板: bracket plate
+  支柱: standoff
+  支点销: pivot pin
+  斗杆: stick
+  时轮管: hour tube
+  时针: hour hand
+  曲柄: crank
+  曲柄轴: crank shaft
+  曲柄销: crank pin
+  曲轴: crankshaft
+  月球: moon
+  月球臂: moon arm
+  月球销: moon pin
+  末端执行器: end effector
+  末端销: end pin
+  机体板: frame plate
+  机匣板: casing plate
+  机架板: frame plate
+  机架销: frame pin
+  机芯夹板: movement plate
+  机身板: body plate
+  横拉杆: tie rod
+  油缸筒: cylinder barrel
+  泵体板: pump body plate
+  活塞: piston
+  活塞杆: piston rod
+  活塞销: wrist pin
+  游梁: walking beam
+  游梁支销: beam pivot pin
+  滑台: carriage
+  滑块: slider
+  滑块销: slider pin
+  滑枕: ram
+  电机轴: motor shaft
+  短杆: short link
+  短耦合销: short coupling pin
+  立板: upright plate
+  立柱: column
+  笔: pen
+  笔杆 A: pen arm A
+  笔杆 B: pen arm B
+  箱体板: housing plate
+  缸体板: cylinder block plate
+  缸底销: cylinder base pin
+  耦合杆 1: coupling link 1
+  耦合杆 2: coupling link 2
+  耦合销: coupling pin
+  联动杆: connecting link
+  肘轴: elbow shaft
+  肘销: elbow pin
+  肩轴: shoulder shaft
+  脚踏板: foot pedal
+  腕部法兰: wrist flange
+  腿 i: leg link i
+  腿三角边 g: leg triangle side g
+  臂头销: boom head pin
+  菱形边: rhombus link
+  螺旋桨: propeller
+  螺母: nut
+  行星架: planet carrier
+  行星架轴: carrier shaft
+  行星臂: planet arm
+  行星轮销: planet pin
+  行星轴: planet axle
+  调平拉杆 140: leveling link 140
+  象鼻梁: jib head
+  跨轮轴: minute wheel arbor
+  踏板连杆: pedal link
+  车架板: chassis plate
+  车架销: chassis pin
+  转台盘: turntable disk
+  转向节: steering knuckle
+  转向节臂: steering knuckle arm
+  转子盖板: rotor plate
+  轮毂盘: hub disk
+  轴: shaft
+  轴承架: bearing bracket
+  输入轴: input shaft
+  输出盘: output disk
+  输出轴: output shaft
+  近节指骨: proximal phalanx
+  远节指骨: distal phalanx
+  连杆: link
+  连杆 f: link f
+  铰销: hinge pin
+  铲斗板: bucket plate
+  长杆: long link
+  长耦合销: long coupling pin
+  长肘销: long elbow pin
+  长铰销: long hinge pin
+  顶封: apex seal
+  顶板: top plate
+  飞轮: flywheel
+  驱动曲柄: drive crank
+  驱动环: drive ring
+  驱动连杆: drive link
+  驱动销: drive pin
+  齿轮轴: gear shaft
+
+parts:
+  desk_lamp:
+    lamp_base: |
+      Create the desk-lamp base upright: on front_plane draw a rectangle with X from -60 to 60 mm and Y from -10 to 70 mm, and extrude it 8 mm toward +Z.
+      Cut a through hole of diameter 5.2 mm at (0,60) (shoulder hinge hole). Do not shell.
+    lamp_lower_arm: |
+      Create the desk-lamp lower arm: on front_plane draw a bar with rounded ends, 120 mm between the two hole centers, 12 mm wide,
+      with a through hole of diameter 5 mm at each end, and extrude it 5 mm toward +Z. The origin is at the center of one hole; the other hole is in the +X direction.
+    lamp_upper_arm: |
+      Create the desk-lamp upper arm: a bar with rounded ends, 105 mm between the two hole centers, 12 mm wide, with through holes of diameter 5 mm at both ends, extruded 5 mm toward +Z.
+      The origin is at the center of one hole; the other hole is in the +X direction.
+    lamp_shade: |
+      Create the lamp-head plate: on front_plane draw a rectangle with X from -7 to 45 mm and Y from -8 to 8 mm, and extrude it 5 mm toward +Z.
+      Cut a through hole of diameter 5 mm at the origin (wrist hinge hole).
+    lamp_pin: |
+      Create a hinge pin: diameter 5 mm, length 10 mm, axis along Z, extruded from Z=0 toward +Z.
+  drill_gearbox:
+    drill_housing: |
+      Create the base plate: on front_plane draw a rectangle with X and Y both from -40 to 40 mm, extrude it 6 mm toward +Z,
+      and cut a through hole of diameter 4.4 mm at the origin (input-shaft bearing).
+    drill_ring48: |
+      Create an involute internal ring gear: module 1.2 mm, 48 teeth, pressure angle 30°, face width 10 mm, outer diameter 70 mm, axis along Z. Prefer internal_gear.
+    drill_ring45: |
+      Create an involute internal ring gear: module 1.2 mm, 45 teeth, pressure angle 30°, face width 10 mm, outer diameter 66 mm, axis along Z. Prefer internal_gear.
+    drill_sun12: |
+      Create an involute spur gear: module 1.2 mm, 12 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
+    drill_planet18: |
+      Create an involute spur gear: module 1.2 mm, 18 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
+    drill_gear15: |
+      Create an involute spur gear: module 1.2 mm, 15 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
+    drill_carrier: |
+      Create the planet carrier: a disk with outer diameter 48 mm and thickness 4 mm, axis along Z, extruded from Z=0 toward +Z.
+      Cut 2 through holes of diameter 4 mm centered at (0,0) and (18,0).
+    drill_shaft: |
+      Create a shaft: diameter 4 mm, length 22 mm, axis along Z, extruded from Z=0 toward +Z.
+  engine:
+    frame: |
+      Create the engine block: on front_plane draw a rectangle with X from -50 to 50 mm and Y from -50 to 160 mm, and extrude it 8 mm toward +Z.
+      Cut a through hole of diameter 10.4 mm at (0,0) (main bearing). The origin is on the axis of this hole. Do not shell.
+    crank: |
+      Create the crank: on front_plane draw a link outline with rounded ends, 25 mm between the two hole centers, 16 mm wide,
+      with a through hole of diameter 10 mm at each end, and extrude it 6 mm toward +Z. The origin is at the center of the big-end hole (crankshaft hole).
+    rod: |
+      Create the connecting rod: rounded ends, 90 mm between the two hole centers, 14 mm wide, through holes of diameter 10 mm at both ends, extruded 6 mm toward +Z.
+      The origin is at the center of the big-end hole.
+    piston: |
+      Create the piston: axis along Z, outer diameter 24 mm, length 30 mm, central through hole of diameter 10 mm. Extrude from Z=0 toward +Z.
+    pin: |
+      Create a pin: diameter 10 mm, length 40 mm, axis along Z, extruded from Z=0 toward +Z.
+    flywheel: |
+      Create the flywheel: outer diameter 60 mm, thickness 8 mm, central hole diameter 10 mm, axis along Z.
+    crank_gear: |
+      Create an involute spur gear: module 3 mm, 16 teeth, pressure angle 30°, face width 10 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    cam_gear: |
+      Create an involute spur gear: module 3 mm, 32 teeth, pressure angle 30°, face width 10 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    camshaft: |
+      Create the camshaft: diameter 10 mm, length 50 mm, axis along Z.
+    cam: |
+      Create the eccentric cam: a disk with outer diameter 28 mm and thickness 8 mm, central hole diameter 10 mm, with the hole center offset 4 mm along +X from the center of the outer circle. Axis along Z.
+  gearbox:
+    housing: |
+      Create the gearbox base plate: on front_plane (XY) draw a rectangle with X from -30 to 160 mm and Y from -40 to 40 mm,
+      and extrude it 10 mm toward +Z. The plate has three through holes of diameter 10.4 mm centered at (0,0), (54,0) and (126,0) mm.
+      The part origin is at (0,0), hole axes along Z. No chamfers.
+    shaft: |
+      Create a plain shaft: axis along Z; on front_plane draw a circle of diameter 10 mm and extrude it 50 mm toward +Z.
+      The origin is on the axis, with one end at Z=0. No chamfers, no keyway.
+    pinion_z12: |
+      Create an involute spur gear. Axis along Z, extruded from Z=0 toward +Z on one side of the mid-face plane.
+      Module 3 mm, 12 teeth, pressure angle 30°, face width 10 mm, central bore diameter 10 mm.
+      Prefer spur_gear. No keyway.
+    wheel_z24: |
+      Create an involute spur gear. Axis along Z, extruded from Z=0 toward +Z.
+      Module 3 mm, 24 teeth, pressure angle 30°, face width 10 mm, central bore diameter 10 mm. Prefer spur_gear.
+    pinion_z12b: |
+      Create an involute spur gear. Axis along Z, extruded from Z=0 toward +Z.
+      Module 3 mm, 12 teeth, pressure angle 30°, face width 10 mm, central bore diameter 10 mm. Prefer spur_gear.
+    wheel_z36: |
+      Create an involute spur gear. Axis along Z, extruded from Z=0 toward +Z.
+      Module 3 mm, 36 teeth, pressure angle 30°, face width 10 mm, central bore diameter 10 mm. Prefer spur_gear.
+  projector:
+    proj_frame: |
+      Create the body plate: on front_plane draw a rectangle with X from -60 to 90 mm and Y from -120 to 40 mm, and extrude it 8 mm toward +Z.
+      Cut four through bearing holes of diameter 10.4 mm: (0,0) drive shaft, (31.5,0) idler shaft, (63,0) shutter shaft, (0,-60) sprocket shaft.
+      The origin is on the axis of the drive-shaft hole. Do not shell.
+    proj_shaft: |
+      Create a shaft: diameter 10 mm, length 50 mm, axis along Z, extruded from Z=0 toward +Z.
+    proj_gear24: |
+      Create an involute spur gear: module 1.5 mm, 24 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    proj_idler18: |
+      Create an involute spur gear: module 1.5 mm, 18 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    proj_pinion16: |
+      Create an involute spur gear: module 1.5 mm, 16 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    proj_gear64: |
+      Create an involute spur gear: module 1.5 mm, 64 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    proj_shutter: |
+      Create the shutter disk: a disk with outer diameter 50 mm and thickness 3 mm, axis along Z, central hole diameter 10 mm;
+      cut a through light window of diameter 12 mm at each of (15,0) and (-15,0).
+    proj_sprocket: |
+      Create the film sprocket drum: a cylinder with outer diameter 30 mm and length 16 mm, axis along Z, central through hole of diameter 10 mm.
+  sewing_machine:
+    sew_frame: |
+      Create the body plate: on front_plane draw a rectangle with X from -80 to 70 mm and Y from -40 to 140 mm, and extrude it 8 mm toward +Z.
+      Cut three through holes: (0,0) diameter 10.4 mm (main bearing), (-45,0) diameter 10.4 mm (hook bearing), (36,-27) diameter 6.4 mm (rocker pin hole).
+      The origin is on the axis of the main bearing hole. Do not shell.
+    sew_shaft: |
+      Create a shaft: diameter 10 mm, length 32 mm, axis along Z, extruded from Z=0 toward +Z.
+    sew_crank: |
+      Create the needle-bar crank: a bar with rounded ends, 18 mm between the two hole centers, 16 mm wide, with a through hole of diameter 10 mm at each end, extruded 6 mm toward +Z.
+      The origin is at the center of one hole.
+    sew_pin: |
+      Create a pin: diameter 10 mm, length 20 mm, axis along Z, extruded from Z=0 toward +Z.
+    sew_rod: |
+      Create the needle-bar connecting rod: a bar with rounded ends, 65 mm between the two hole centers, 14 mm wide, through holes of diameter 10 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
+    sew_needle_bar: |
+      Create the needle-bar slider: a cylinder with outer diameter 20 mm and length 30 mm, axis along Z, central through hole of diameter 10 mm, extruded from Z=0 toward +Z.
+    sew_main_gear: |
+      Create an involute spur gear: module 1.5 mm, 40 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    sew_hook_gear: |
+      Create an involute spur gear: module 1.5 mm, 20 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
+    sew_hook: |
+      Create the rotary hook disk: a disk with outer diameter 40 mm and thickness 8 mm, central hole diameter 10 mm, axis along Z.
+    sew_feed_crank: |
+      Create the feed crank: a bar with rounded ends, 12 mm between the two hole centers, 14 mm wide, extruded 6 mm toward +Z.
+      The origin hole has diameter 10 mm (fits the main shaft), the hole at the other end has diameter 6 mm; both holes go through.
+    sew_coupler: |
+      Create the feed coupler: a bar with rounded ends, 50 mm between the two hole centers, 10 mm wide, through holes of diameter 6 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
+    sew_rocker: |
+      Create the feed rocker: a bar with rounded ends, 36 mm between the two hole centers, 10 mm wide, through holes of diameter 6 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
+    sew_rocker_pin: |
+      Create the rocker pin: diameter 6 mm, length 38 mm, axis along Z, extruded from Z=0 toward +Z.
+  umbrella:
+    umb_shaft: |
+      Create the umbrella shaft: a round rod of diameter 10 mm and length 400 mm, axis along Z, extruded from Z=0 toward +Z.
+    umb_hub: |
+      Create the top notch: a box with X from -26 to 26, Y from -8 to 8 and Z from -10 to 10 mm (draw the rectangle on front_plane, then extrude 20 mm symmetrically to both sides).
+      Cut a central through hole of diameter 10 mm along Z; cut a through hinge hole of diameter 4 mm along Y at each of (X=18, Z=0) and (X=-18, Z=0).
+    umb_runner: |
+      Create the runner: a box with X from -23 to 23, Y from -12 to 12 and Z from -8 to 8 mm (extruded 16 mm symmetrically to both sides).
+      Cut a central through hole of diameter 10.4 mm along Z (slides on the shaft); cut a through hinge hole of diameter 4 mm along Y at each of (X=15, Z=0) and (X=-15, Z=0).
+    umb_rib: |
+      Create a rib: on front_plane draw a bar with rounded ends, X from 0 to 300 mm (end-arc centers at X=0 and X=300), 8 mm wide,
+      and extrude it 4 mm toward +Z. Cut a through hole of diameter 4 mm at each of (0,0) and (120,0). The origin is at the center of the (0,0) hole (top-notch hinge hole).
+    umb_stretcher: |
+      Create a stretcher: a bar with rounded ends, 160 mm between the two hole centers, 8 mm wide, through holes of diameter 4 mm at both ends, extruded 4 mm toward +Z. The origin is at the center of one hole.
+
+assembly:
+  ackermann_steering: |
+    Assemble an Ackermann steering trapezoid. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - axle is fixed, z∈[0,8], kingpin holes at (-60,0) and (60,0). kingpin_l and kingpin_r are fixed in the two holes respectively (z∈[0,14]).
+    - The origin holes of knuckle_l and knuckle_r fit on kingpin_l and kingpin_r respectively and rotate (z∈[8,14]).
+      When driving straight, both knuckle arms point toward −Y (the rear of the vehicle) and lean inward by 16°: knuckle_l points at -74° and knuckle_r at -106° (measured from +X).
+    - tie_pin_l and tie_pin_r are fixed in the X=25 holes of the two knuckle arms respectively (z∈[8,20]); the two end holes of tie_rod fit on them (z∈[14,20]).
+    - Keep the steering degree of freedom free (mobility 1); do not fix it. No parts may interfere. Save when assembled.
+  beam_engine: |
+    Assemble a steam beam engine (crank—connecting rod—walking beam—piston rod—piston). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank bearing hole at (60,0), beam pivot hole at (0,120).
+    - shaft passes through the (60,0) hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on shaft (z∈[8,14]).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of conrod rotates about crank_pin (z∈[14,20]);
+      conrod_pin is fixed in the hole at the other end of conrod (z∈[14,26]).
+    - pivot_pin is fixed in the (0,120) hole of frame (z∈[0,26]); the X=60 hole of beam fits on pivot_pin and rotates (z∈[20,26]),
+      the X=120 hole of beam fits on conrod_pin (this end is on the +X side, near the crank), and the X=0 end is on the -X side.
+    - e_pin is fixed in the origin hole of piston_rod (z∈[14,26]) and rotates in the X=0 hole of beam; piston_rod is at z∈[14,20],
+      p_pin is fixed in its other hole (z∈[8,20]); the hole of piston fits on p_pin and rotates (z∈[8,14]).
+    - piston can only move along the Y direction of frame; its hole center always stays on the line x=-60, below the walking beam.
+    - Over a full crank revolution the walking beam swings by about 40.0° and the piston stroke is about 40.9 mm.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  clock_motion: |
+    Assemble a clock motion work (the hour hand turns 1 revolution for every 12 revolutions of the minute hand). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], minute arbor hole at (0,0), minute-wheel arbor hole at (30,0); both holes have diameter 4 mm.
+    - minute_arbor passes through the (0,0) hole and rotates about Z (z∈[-10,40]); the 10-tooth cannon_pinion (z∈[8,14]) and minute_hand (z∈[34,36])
+      are both fixed on minute_arbor.
+    - wheel_arbor passes through the (30,0) hole and rotates about Z (z∈[-6,20]); the 30-tooth minute_wheel (z∈[8,14]) and the 8-tooth minute_pinion (z∈[14,20])
+      are both fixed on wheel_arbor. cannon_pinion meshes externally with minute_wheel (module 1.5, center distance 30).
+    - hour_tube fits on minute_arbor and rotates about Z (z∈[14,30]); the 32-tooth hour_wheel (z∈[14,20], bore 8 mm) and hour_hand
+      (z∈[28,30], hole 8 mm) are both fixed on hour_tube. minute_pinion meshes externally with hour_wheel (center distance 30).
+    - Ratios: minute_wheel turns at 1/3 of the minute-arbor speed, in the opposite direction; hour_wheel turns at 1/12 of it, in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on minute_arbor (one full turn), confirm there is no interference, then save.
+  crank_rocker: |
+    Assemble a crank-rocker four-bar linkage. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. The crank bearing hole is at the origin and the rocker pivot hole at (80,0).
+    - shaft passes through the origin hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on shaft (z∈[8,14]) and turns with it.
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of coupler fits on crank_pin and rotates (z∈[14,20]).
+    - coupler_pin is fixed in the hole at the other end of coupler (z∈[14,26]).
+    - rocker_pin is fixed in the (80,0) hole of frame (z∈[0,26]); one end of rocker fits on rocker_pin and rotates (z∈[20,26]),
+      and the other end fits on coupler_pin, forming a crank-rocker with crank 20, coupler 70, rocker 50 and ground link 80; the rocker is above the ground line (+Y side).
+    - Over a full crank revolution the rocker oscillates by about 47.4°.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  desk_lamp: |
+    Assemble an adjustable desk lamp with three degrees of freedom. Do not treat the insertion coordinates as the final poses.
+    - base is fixed. The shoulder hinge hole is at (0,60) of base; all hinge axes are along Z.
+    - shoulder_pin is fixed in the shoulder hinge hole of base; one end of lower_arm fits on shoulder_pin and rotates about Z, lying against the front of base (+Z side).
+    - elbow_pin is fixed in the hole at the other end of lower_arm; one end of upper_arm fits on elbow_pin and rotates about Z, lying against the front of lower_arm.
+    - wrist_pin is fixed in the hole at the other end of upper_arm; the hinge hole of shade fits on wrist_pin and rotates about Z, lying against the front of upper_arm.
+    - Keep all three rotations free (mobility 3 for the whole lamp); do not add mates that limit the angles and do not fix the arms at any angle.
+    - The arms must not interfere with each other. Save when assembled.
+  double_wishbone: |
+    Assemble a double-wishbone suspension (planar simplification). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - chassis is fixed, z∈[0,8], lower-arm hinge hole at (0,0), upper-arm hinge hole at (10,60). lower_pin and upper_pin are fixed in the two holes respectively (z∈[0,14]).
+    - The origin holes of lower_arm and upper_arm fit on lower_pin and upper_pin respectively and rotate (z∈[8,14]); both extend toward +X.
+    - lower_ball and upper_ball are fixed in the X=100 hole of lower_arm and the X=70 hole of upper_arm respectively (z∈[8,20]).
+    - The origin hole of knuckle fits on lower_ball and its X=70 hole on upper_ball (z∈[14,20]), with the X=70 end on top.
+    - spindle is fixed in the X=35 hole of knuckle (z∈[14,26]); hub is fixed on spindle (z∈[20,26]).
+    - Keep the up-and-down travel of the suspension free (mobility 1); do not fix the angle. No parts may interfere. Save when assembled.
+  drill_gearbox: |
+    Assemble the two-stage planetary gearbox of a power drill. Do not treat the insertion coordinates as the final poses. All axes are along Z and coaxial with the bearing hole of housing.
+    - housing is fixed; ring1 (48 teeth) and ring2 (45 teeth) are fixed to housing: ring1 lies against the front of housing (z∈[6,16]), ring2 is at z∈[20,30].
+    - input_shaft passes through the bearing hole of housing and rotates about Z (z∈[-6,16]); sun1 (12 teeth) is fixed on input_shaft (z∈[6,16]).
+    - carrier1 rotates about the main axis (z∈[16,20]); planet1 (18 teeth) rotates about the hole of carrier1 that is offset by 18 mm (z∈[6,16]),
+      meshing externally with sun1 and internally with ring1 at the same time.
+    - sun2 (15 teeth) is fixed on carrier1 (z∈[20,30]). carrier2 rotates about the main axis (z∈[30,34]);
+      planet2 (15 teeth) rotates about the offset hole of carrier2 (z∈[20,30]), meshing externally with sun2 and internally with ring2 at the same time.
+    - output_shaft is fixed on carrier2 (z∈[30,52]).
+    - Overall ratio 20: when input_shaft turns 20 revolutions, output_shaft turns 1 revolution in the same direction; the first-stage carrier turns at 1/5 of the input speed.
+    - Mind the mesh phase of every planet; gears must not interfere.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
+  elliptical_trainer: |
+    Assemble an elliptical trainer (the left and right pedal mechanisms share the crank shaft with cranks 180° apart; the foot pedals follow elliptical paths and the handlebars swing back and forth). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole at (0,0), lever pivot hole at (190,100), both of diameter 10.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-14,14]); the center hole of flywheel is fixed on shaft (z∈[-8,-2]).
+      pivot is fixed in the lever pivot hole and protrudes on both sides (z∈[-26,26]).
+    - Front side (in front of the plate): the 10 mm hole of crank_f is fixed on shaft (z∈[8,14]); cpin_f is fixed in the 8 mm hole of crank_f (z∈[8,20]);
+      the origin hole of pedal_f fits on cpin_f and rotates (z∈[14,20]); dpin_f is fixed in the X=200 hole of pedal_f (z∈[14,26]);
+      the 10 mm hole of rocker_f fits on pivot and rotates, and its 8 mm origin hole fits on dpin_f (z∈[20,26]), with the handlebar segment pointing up;
+      fpin_f is fixed in the X=120 hole of pedal_f (z∈[8,20]), and the hole of foot_f is fixed on fpin_f (z∈[8,14]), with its long side along pedal_f.
+    - Rear side (behind the plate): the same set, mirrored in z: crank_b z∈[-14,-8], pointing 180° away from crank_f; cpin_b z∈[-20,-8]; pedal_b z∈[-20,-14];
+      dpin_b z∈[-26,-14]; rocker_b z∈[-26,-20]; fpin_b z∈[-20,-8]; foot_b z∈[-14,-8].
+    - On both sides the 8 mm hole of rocker is below pivot. Crank 25, pedal link 200, lower lever segment 100.
+      Over one full crank revolution: handlebar swing about 29.1°, foot-pedal center travel about 50.0 mm in X and about 20.2 mm in Y, alternating between the two sides.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  engine: |
+    Assemble a single-cylinder slider-crank mechanism with 2:1 timing gears. Do not treat the insertion coordinates as the final poses.
+    - frame is fixed. The main bearing hole is at the origin; the piston should reciprocate along +Y.
+    - The crankshaft pin passes through the main bearing hole of the block and the big end of the crank; the crank can rotate about Z.
+    - The crank pin, connecting rod and wrist pin form the slider-crank; the piston (or wrist pin) can only move along +Y of the block.
+    - The flywheel and the crank timing gear turn 1:1 with the crank, in the same direction.
+    - The 16-tooth crank gear meshes externally with the 32-tooth cam gear (center distance 72 mm); the camshaft and cam turn 1:1 with the cam gear, in the same direction.
+    - For one crank revolution the piston stroke should be 50 mm; the camshaft turns at half speed in the opposite direction.
+    Run check_motion on the crankshaft (one full turn), confirm there is no interference, then save.
+  excavator_arm: |
+    Assemble an excavator working arm (the boom is driven by a hydraulic cylinder; the stick and bucket can rotate). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]. Boom hinge hole at (0,40), cylinder base hinge hole at (110,0).
+    - boom_pin is fixed in the (0,40) hole (z∈[0,26]); the origin hole of boom fits on boom_pin and rotates (z∈[20,26]).
+    - barrel_pin is fixed in the (110,0) hole (z∈[0,14]); the hole of barrel fits on barrel_pin and rotates (z∈[8,14]), with the barrel body extending toward the boom.
+    - ram_pin is fixed in the X=60 hole of boom (z∈[14,26]); the hole of ram fits on ram_pin and rotates (z∈[14,20]), with the rod extending toward barrel_pin into the cylinder barrel;
+      ram and barrel form a sliding pair (they can only extend and retract along the cylinder axis, and their axes always stay collinear).
+    - stick_pin is fixed in the X=160 hole of boom (z∈[20,32]); the origin hole of stick fits on it and rotates (z∈[26,32]).
+    - bucket_pin is fixed in the X=110 hole of stick (z∈[26,38]); the hole of bucket fits on it and rotates (z∈[32,38]).
+    - Keep the three degrees of freedom (boom luffing via cylinder extension, stick, bucket) free (mobility 3 for the whole arm); do not fix any angle. No parts may interfere. Save when assembled.
+  five_bar_robot: |
+    Assemble a five-bar parallel robot: two driving arms rotate about two shafts on the base, two driven arms are hinged together at the end, and the end effector is positioned with two degrees of freedom in the plane. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8], two shaft holes at (0,0) and (60,0), diameter 10. a1_pin and a2_pin are fixed in these two holes respectively (z∈[0,14]).
+    - The 10 mm holes of p1 and p2 (driving arms, length 70) fit on a1_pin and a2_pin respectively and rotate (z∈[8,14]).
+    - e1_pin is fixed in the 6 mm hole of p1 (z∈[8,20]); e2_pin is fixed in the 6 mm hole of p2 (z∈[8,26]).
+    - The origin hole of d1 (driven arm, length 100) fits on e1_pin and rotates (z∈[14,20]); the origin hole of d2 fits on e2_pin and rotates (z∈[20,26]).
+    - p_pin is fixed in the other hole of d2 (z∈[14,32]), and the other hole of d1 also fits on p_pin; the center hole of tool is fixed on p_pin (z∈[26,32]). The end point is above the line through the two elbows.
+    - Keep the rotations of the two driving arms free (mobility 2 for the whole robot); do not fix them. No parts may interfere. Save when assembled.
+  gear_screw_lift: |
+    Assemble a gear-driven lead-screw lift table: the motor pinion drives the left and right screws together; the left screw raises and lowers the platform through a screw pair, and the right screw also serves as a guide. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Motor shaft hole (0,0), screw holes (-36,0) and (36,0), column holes (0,24) and (0,-24), all of diameter 10.
+    - motor_shaft passes through the (0,0) hole and rotates about Z (z∈[-14,16]); the 12-tooth pinion (z∈[8,16]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it.
+    - screw_l and screw_r pass through the (-36,0) and (36,0) holes respectively and rotate about Z (z∈[0,110]); the 24-tooth gear_l and gear_r are fixed on the corresponding screws (z∈[8,16]),
+      and both mesh externally with pinion (module 2, center distance 36).
+    - post_a and post_b are fixed in the two column holes (z∈[0,120]); the (0,24) hole of top is fixed on post_a (z∈[112,120]), and post_b passes through the (0,-24) hole of top.
+    - The (-36,0) hole of platform forms a screw pair with screw_l (lead 6 mm); its (36,0) hole fits on screw_r and can only slide along Z (it may also rotate relative to screw_r).
+      Initially platform is at z∈[50,58].
+    - For 1 motor revolution the screws turn half a revolution and the platform moves 3 mm. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
+  gear_sync_gripper: |
+    Assemble a gear-synchronized parallel gripper: the left and right driving levers are each fixed to a 15-tooth gear, and the two gears mesh directly and turn synchronously in opposite directions;
+    on each side "driving lever—driven lever—finger plate" form a parallelogram, so both fingers stay vertical and open and close symmetrically. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]: gear shaft holes (-15,0) and (15,0), diameter 10; driven-lever pivot holes (-40.3,5.9) and (40.3,5.9), diameter 6.
+    - shaft_l and shaft_r pass through the two gear shaft holes respectively and rotate about Z (z∈[0,22]); gear_l and gear_r are fixed on the corresponding shafts (z∈[8,16]) and mesh externally (module 2, center distance 30);
+      the 10 mm holes of drive_l and drive_r (length 50) are fixed on the corresponding shafts (z∈[16,22]).
+    - ipin_l and ipin_r are fixed in the two driven-lever pivot holes (z∈[0,22]); the origin holes of idler_l and idler_r (length 50) fit on them respectively and rotate (z∈[16,22]).
+    - fpin_dl and fpin_dr are fixed in the 6 mm holes of the two driving levers, fpin_il and fpin_ir in the other holes of the two driven levers (all at z∈[16,28]).
+    - The (0,0) hole of finger_l fits on fpin_dl and its (-25.3,5.9) hole on fpin_il (z∈[22,28]); the (0,0) hole of finger_r fits on fpin_dr and
+      its (25.3,5.9) hole on fpin_ir. All levers point downward (−Y side) and slightly outward, mirror-symmetric left and right, with the fingertips pointing down.
+    - Keep the 1 opening/closing degree of freedom free (mobility 1 for the whole gripper); do not fix it. No parts may interfere. Save when assembled.
+  gearbox: |
+    Assemble the following parts into a two-stage external spur-gear reducer. Do not treat the given coordinates as the final poses; locate the parts with mates.
+    - housing is the base plate; its three holes, from left to right, are the bearing holes of the input shaft, the intermediate shaft and the output shaft, spaced 54 mm and 72 mm.
+    - The three shafts go into the three holes respectively and can rotate relative to the base plate.
+    - The 12-tooth input gear sits on the input shaft and turns with it, about 15 mm away from the base plate along the axis.
+    - The 24-tooth wheel and the 12-tooth pinion both sit on the intermediate shaft and turn with it; the 24-tooth wheel meshes externally with the input 12-tooth gear in the same layer, and the 12-tooth pinion is offset one layer further out.
+    - The 36-tooth wheel sits on the output shaft and meshes externally with the 12-tooth pinion on the intermediate shaft.
+    - Overall reduction 6:1: for one revolution of the input shaft the output shaft turns 1/6 of a revolution; with two external meshes the output turns in the same direction as the input.
+    When done, run check_motion on the input shaft (one full turn), confirm that the gears drive each other without interference, then save.
+  geared_five_bar: |
+    Assemble a geared five-bar drawing machine: two cranks are synchronized in opposite directions by a pair of gears with equal tooth counts, two links are hinged together at the pen, and the pen tip draws a closed petal curve. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Two shaft holes at (0,0) and (60,0), diameter 10.
+    - shaft1 passes through the (0,0) hole and rotates about Z (z∈[-14,14]); the center hole of flywheel (z∈[-14,-8]), the 30-tooth gear1 (z∈[-8,0]) and the 10 mm hole of crank1 (z∈[8,14]) are fixed on it.
+    - shaft2 passes through the (60,0) hole and rotates about Z (z∈[-8,14]); the 30-tooth gear2 (z∈[-8,0]) and the 10 mm hole of crank2 (z∈[8,14]) are fixed on it.
+      gear1 meshes externally with gear2 (module 2, center distance 60); the two cranks turn at equal speed in opposite directions. When crank1 points to +Y, crank2 points to +X (90° out of phase).
+    - pin_b1 is fixed in the 6 mm hole of crank1 (z∈[8,20]); pin_b2 is fixed in the 6 mm hole of crank2 (z∈[8,26]).
+    - The origin hole of bar1 fits on pin_b1 and rotates (z∈[14,20]); the origin hole of bar2 fits on pin_b2 and rotates (z∈[20,26]).
+    - pen is fixed in the other hole of bar2 (z∈[14,32]), and the other hole of bar1 also fits on pen. The pen is above the two cranks.
+    - Crank 20, link 70. Over one full turn of shaft1: pen-tip travel about 70.3 mm in X and about 33.1 mm in Y. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on shaft1 (one full turn), confirm there is no interference, then save.
+  geared_slider_crank: |
+    Assemble a slider-crank mechanism driven through a gear reduction. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], bearing holes at (-48,0) and (0,0).
+    - motor_shaft passes through the (-48,0) hole and rotates about Z (z∈[-10,16]); the 12-tooth pinion is fixed on it (z∈[8,16]).
+    - crank_shaft passes through the (0,0) hole and rotates about Z (z∈[-10,22]); the 36-tooth gear (z∈[8,16]) and the 10 mm hole of crank (z∈[16,22]) are both fixed on it.
+      pinion meshes externally with gear (module 2, center distance 48).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[16,28]); one end of rod rotates about crank_pin (z∈[22,28]);
+      wrist_pin is fixed in the hole at the other end of rod (z∈[22,34]); the hole of slider fits on wrist_pin and rotates (z∈[28,34]).
+    - slider can only move along the X direction of frame; its hole center always stays on the line y=0, on the +X side of the crank shaft. Crank 20, connecting rod 70, stroke 40 mm. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
+  hand_winch: |
+    Assemble a hand winch (the crank handle drives the drum through a 12/36 gear reduction). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], bearing holes at (0,0) and (48,0).
+    - handle_shaft passes through the (0,0) hole and rotates about Z (z∈[-14,16]); the 12-tooth pinion (z∈[8,16]) is fixed on it;
+      behind the plate, the 10 mm hole of handle is fixed on handle_shaft (z∈[-14,-8]), and knob is fixed in the 6 mm hole of handle, extending toward −Z (z∈[-44,-14]).
+    - drum_shaft passes through the (48,0) hole and rotates about Z (z∈[0,56]); the 36-tooth gear (z∈[8,16]) and drum (z∈[16,56]) are both fixed on drum_shaft.
+    - pinion meshes externally with gear (module 2, center distance 48); the drum turns at 1/3 of the handle speed, in the opposite direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on handle_shaft (one full turn), confirm there is no interference, then save.
+  jansen_leg: |
+    Assemble a Theo Jansen walking leg (Strandbeest leg, the classic "holy numbers" scaled by 2): for one crank revolution the foot traces a flat D-shaped gait. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole (0,0) and motor shaft hole (48,0), diameter 10; frame hinge hole A=(-76.0,-15.6), diameter 6.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-8,14]); the 36-tooth crank_gear is fixed on it (z∈[-8,0]); the 10 mm hole of crank is fixed on it (z∈[8,14]).
+      crank_pin is fixed in the 6 mm hole of crank (z∈[8,26]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it, and pinion meshes externally with crank_gear.
+    - Every bar is a two-hole strip (hole diameter 6, origin hole at one end), with lengths j=100.0, k=123.8, b=83.0, d=80.2, c=78.6, f=78.8, g=73.4, i=98.0.
+    - a_pin is fixed in hole A (z∈[0,32]). The origin holes of bar_b (z∈[8,14]) and bar_d (z∈[14,20]) both fit on a_pin, and the two bars are fixed together as the upper triangle (the angle between b and d is kept,
+      with end point B of b and end point D of d 111.6 apart); the origin hole of bar_c also fits on a_pin and rotates (z∈[26,32]).
+    - b_pin is fixed in the other hole B of bar_b (z∈[8,20]); the origin hole of bar_j fits on crank_pin (z∈[14,20]) and its other hole on b_pin.
+    - c_pin is fixed in the other hole C of bar_c (z∈[8,32]); the origin hole of bar_k fits on crank_pin (z∈[20,26]) and its other hole on c_pin.
+    - The origin holes of bar_i (z∈[8,14]) and bar_g (z∈[14,20]) both fit on c_pin, and the two bars are fixed together as the leg triangle (end point E of g and end point F of i 131.4 apart).
+    - d_pin is fixed in the other hole D of bar_d (z∈[8,20]) and e_pin in the other hole E of bar_g (z∈[8,20]); the two holes of bar_f (z∈[8,14]) fit on d_pin and e_pin respectively.
+    - foot is fixed in the other hole F of bar_i (z∈[8,20]) as the foot tip.
+    - Assembly branch: B above A, C below A, D to the left of A, E to the left of C, and F (the foot tip) lowest.
+      Over one full crank revolution: foot-tip travel about 135.8 mm in X and about 44.9 mm in Y; upper-triangle swing about 56.5°. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  knuckle_press: |
+    Assemble a knuckle-joint (toggle) press: the crank pushes the knee through a connecting rod, and the press ram produces a large force when the upper and lower toggle links are nearly straight. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole (-100,50) and motor shaft hole (-100,-6), diameter 10; upper hinge hole (0,100), diameter 8.
+    - crank_shaft passes through the crank shaft hole and rotates about Z (z∈[-8,14]); the 42-tooth crank_gear is fixed on it (z∈[-8,0]), and the 10 mm hole of crank is fixed on it (z∈[8,14]);
+      crank_pin is fixed in the 8 mm hole of crank (z∈[8,20]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 14-tooth pinion (z∈[-8,0]) and the center hole of flywheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with crank_gear (module 2, center distance 56).
+    - The origin hole of rod fits on crank_pin and rotates (z∈[14,20]). top_pin is fixed in the upper hinge hole (z∈[0,26]); the origin hole of upper fits on top_pin and rotates (z∈[20,26]).
+    - knee_pin is fixed in the other hole of upper (z∈[8,26]); the other hole of rod and the origin hole of lower (z∈[8,14]) both fit on knee_pin and rotate. The knee is below the axis of upper.
+    - ram_pin is fixed in the 6 mm hole of lower (z∈[8,20]); the hole of ram fits on ram_pin and rotates (z∈[14,20]), and ram can only move along the Y direction of frame,
+      with its hole center always on the line x=0, below the knee.
+    - Crank 15, connecting rod 90, upper toggle link 50, lower toggle link 60. Over one full crank revolution: upper swings about 36.2° and the ram stroke is about 12.5 mm. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on crank_shaft (one full turn), confirm there is no interference, then save.
+  l_twin_engine: |
+    Assemble an L-type (90°) twin-cylinder engine: the two cylinders share one crank pin, one cylinder horizontal and one vertical; the crankshaft drives the camshaft through 16/32 timing gears. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crankshaft hole (0,0) and camshaft hole (-48,0), both of diameter 10 mm.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-14,14]). Behind the plate: flywheel (z∈[-14,-8]) and the 16-tooth crank_gear (z∈[-8,0]) are fixed on shaft;
+      in front of the plate: the 10 mm hole of crank is fixed on shaft (z∈[8,14]). crank_pin is fixed in the 8 mm hole of crank (z∈[8,26]).
+    - The 8 mm holes of rod_h and rod_v both fit on crank_pin and rotate: rod_h at z∈[14,20], rod_v at z∈[20,26].
+    - Horizontal cylinder: wrist_h is fixed in the 6 mm hole of rod_h (z∈[14,26]), and the hole of piston_h fits on wrist_h and rotates (z∈[20,26]);
+      piston_h can only move along the X direction of frame, with its hole center always on the line y=0, on the +X side of the crankshaft.
+    - Vertical cylinder: wrist_v is fixed in the 6 mm hole of rod_v (z∈[14,26]), and the hole of piston_v fits on wrist_v and rotates (z∈[14,20]);
+      piston_v can only move along the Y direction of frame, with its hole center always on the line x=0, on the +Y side of the crankshaft.
+    - cam_shaft passes through the (-48,0) hole and rotates about Z (z∈[-8,14]); the 32-tooth cam_gear (z∈[-8,0]) and cam (z∈[8,14]) are fixed on cam_shaft.
+      crank_gear meshes externally with cam_gear (module 2, center distance 48); the camshaft turns at half the crankshaft speed, in the opposite direction.
+    - Crank 15, connecting rod 60, stroke 30 mm per cylinder, 90° phase difference between the two cylinders. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  lambda_conveyor: |
+    Assemble a Chebyshev λ walking-beam conveyor: two λ four-bars (crank 20, ground link 40, rocker 50, λ coupler 100, with the rocker attached at the coupler midpoint) share the crank shaft with cranks 180° apart;
+    the pusher (end of the coupler) moves along a horizontal straight line for about 65% of the time, and the two sets push alternately. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole (0,0) and motor shaft hole (0,-45), diameter 10; rocker pivot hole (-40,0), diameter 8.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-20,14]); the 30-tooth crank_gear is fixed on it (z∈[-8,0]).
+      motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 15-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with crank_gear (module 2, center distance 45).
+    - d_pin is fixed in the rocker pivot hole and protrudes on both sides (z∈[-20,14]).
+    - Front set (in front of the plate): the 10 mm hole of crank_f is fixed on shaft (z∈[8,14]); cpin_f is fixed in the 8 mm hole of crank_f (z∈[8,20]);
+      the origin hole of coupler_f (three holes: 0, 50, 100) fits on cpin_f and rotates (z∈[14,20]); the origin hole of rocker_f fits on d_pin and rotates (z∈[8,14]),
+      mpin_f is fixed in the other hole of rocker_f (z∈[8,20]), and the middle hole of coupler_f fits on mpin_f; foot_f is fixed in the end hole of coupler_f (z∈[14,26]).
+    - Rear set (behind the plate, clear of the gear layer): crank_b z∈[-20,-14], pointing 180° away from crank_f; cpin_b z∈[-26,-14]; coupler_b z∈[-26,-20];
+      rocker_b z∈[-20,-14]; mpin_b z∈[-26,-14]; foot_b z∈[-32,-20].
+    - In both sets the coupler midpoint is above and to the right of the rocker pivot (the pusher is above the crank shaft, y about 80 to 98). Over one full crank revolution: pusher travel about 94.1 mm in X and about 18.0 mm in Y. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  lead_screw_stage: |
+    Assemble a vertical lead-screw stage. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], screw hole (0,0) of diameter 10, guide-rod hole (40,0) of diameter 8.
+    - screw passes through the (0,0) hole and rotates about Z (z∈[-16,112]); handwheel is fixed at the lower end of screw (z∈[-16,-8]).
+    - guide_rod is fixed in the (40,0) hole (z∈[0,120]).
+    - The 8 mm hole of carriage fits on guide_rod and can only slide along Z (initially z∈[50,60]); nut is fixed in the 20 mm hole of carriage (z∈[50,60]),
+      and nut forms a screw pair with screw, lead 2 mm: for one screw revolution the carriage moves 2 mm along Z.
+    Run check_motion on screw (one full turn), confirm there is no interference, then save.
+  luffing_crane: |
+    Assemble the jib system of a level-luffing crane: the main boom, tie rod and jib head form a four-bar linkage, so that when the luffing cylinder raises or lowers the boom, the hook point rises and falls much less than the boom head (approximately level luffing). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]: boom root hole A=(0,0) of diameter 10, tie-rod root hole D=(-25,75) and cylinder base hole F=(90,-30) of diameter 8.
+    - a_pin is fixed in hole A (z∈[0,20]); the origin hole of boom (main boom, holes at 0, 60, 170) fits on a_pin and rotates (z∈[14,20]);
+      b_pin is fixed in the X=170 hole of boom (z∈[8,20]), and g_pin in the X=60 hole of boom (z∈[14,26]).
+    - d_pin is fixed in hole D (z∈[0,20]); the origin hole of rocker (tie rod, length 130) fits on d_pin and rotates (z∈[14,20]); c_pin is fixed in the other hole of rocker (z∈[8,20]).
+    - The origin hole of head (jib head, holes at 0, 40, 120) fits on c_pin (z∈[8,14]) and its X=40 hole on b_pin, with the hook end (X=120) pointing outward;
+      the tie-rod hinge C is behind and above the boom head B. t_pin is fixed in the X=120 hole of head (z∈[8,20]), and hook is fixed on t_pin (z∈[14,20]).
+    - f_pin is fixed in hole F (z∈[0,14]); the hole of barrel (cylinder barrel) fits on f_pin and rotates (z∈[8,14]), with the barrel body extending toward g_pin;
+      the hole of ram (piston rod) fits on g_pin and rotates (z∈[20,26]), with the rod extending toward f_pin into the barrel; the axes of ram and barrel always stay collinear and they can only extend or retract relative to each other.
+    - Keep the 1 degree of freedom of boom luffing free (mobility 1 for the whole crane); do not fix the angle. No parts may interfere. Save when assembled.
+  mechanical_iris: |
+    Assemble a five-blade mechanical iris: rotating the drive ring actuates five "drive pin—link—blade" four-bars at once, and the blade tips close toward or open away from the center. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]: center hole (0,0) of diameter 10; five blade pivot holes on a circle of radius 60, the k-th in direction 72·(k−1)° (k=1 on +X), diameter 6.
+    - center_pin is fixed in the center hole (z∈[0,14]); the center hole of actuator (drive ring) fits on center_pin and rotates (z∈[8,14]);
+      actuator has five 6 mm holes on a circle of radius 45, the k-th in local direction 72·(k−1)°.
+    - Set k (k=1..5): bpin_k is fixed in the k-th blade pivot hole, and the origin hole of blade_k fits on bpin_k and rotates; apin_k is fixed in the k-th hole of actuator (z∈[8,20]),
+      and the origin hole of conn_k fits on apin_k and rotates (z∈[14,20]); qpin_k is fixed in the X=25 hole of blade_k, and the other hole of conn_k fits on qpin_k.
+    - Blade layers: blade_1 z∈[20,26]; blade_2 z∈[26,32]; blade_3 z∈[20,26]; blade_4 z∈[26,32]; blade_5 z∈[32,38]; bpin_k extends from z=0 to the top face of its blade layer, and qpin_k from z=14 to the top face of its blade layer.
+    - Each blade extends from its pivot hole toward the center (clockwise), and in the three poses the blade tips are about 41, 22 and 11 mm from the center.
+    - Keep the 1 degree of freedom of the drive-ring rotation free (mobility 1 for the whole iris); do not fix it. No parts may interfere. Save when assembled.
+  offset_slider_crank: |
+    Assemble an offset slider-crank mechanism. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], crank bearing hole at the origin.
+    - shaft passes through the bearing hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on shaft (z∈[8,14]).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of rod fits on crank_pin and rotates (z∈[14,20]).
+    - wrist_pin is fixed in the hole at the other end of rod (z∈[14,26]); the hole of slider fits on wrist_pin and rotates (z∈[20,26]).
+    - slider can only move along the X direction of frame with an offset guide: the hole center of slider always stays on the line y=+10, on the +X side of the crank shaft.
+    - Crank 15, connecting rod 60, offset 10; for one crank revolution the slider stroke is about 30.46 mm.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  oldham_coupling: |
+    Assemble an Oldham coupling: the input and output shafts are parallel but offset by 12 mm, the middle disk slides in two perpendicular directions, and the two shafts turn at equal speed in the same direction. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Input shaft hole (0,0), motor shaft hole (0,-48), standoff hole (-50,0), all of diameter 10.
+    - input_shaft passes through the (0,0) hole and rotates about Z (z∈[-8,14]); the 36-tooth input_gear is fixed on it (z∈[-8,0]), and the center hole of hub_in is fixed on it (z∈[8,14]).
+    - motor_shaft passes through the (0,-48) hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with input_gear (module 2, center distance 48).
+    - standoff is fixed in the (-50,0) hole (z∈[0,32]); the (-50,0) hole of bracket is fixed on standoff (z∈[26,32]), with its long side along the X direction of frame.
+    - out_shaft passes through the (12,0) hole of bracket and rotates about Z (z∈[20,32]); the center hole of hub_out is fixed on out_shaft (z∈[20,26]).
+    - middle (z∈[14,20]): lies against the top face of hub_in and can only slide relative to hub_in along the local X direction of hub_in (the center of middle always stays on the local X axis of hub_in,
+      and both have the same rotation angle); at the same time it can only slide relative to hub_out along the local Y direction of hub_out (the center of middle always stays on the local Y axis of hub_out).
+    - The two shafts always have equal rotation angles; for one input revolution the center of middle travels 12 mm in both X and Y. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
+  orrery: |
+    Assemble an orrery (earth—moon): the sun gear is fixed and the motor drives the planet arm around it through gears; the idler on the arm transfers the relative rotation of the sun gear to the earth gear,
+    and the earth carries the moon arm with it. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Center hole (0,0) and motor shaft hole (-48,0), diameter 10. The 24-tooth sun is fixed on frame, coaxial with the center hole (z∈[8,16]).
+    - arm_shaft passes through the center hole (and the hole of sun) and rotates about Z (z∈[-8,22]); the 36-tooth arm_gear is fixed on it (z∈[-8,0]), and the origin hole of arm (three holes: 0, 36, 64) is fixed on it (z∈[16,22]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it, and pinion meshes externally with arm_gear.
+    - idler_axle is fixed in the X=36 hole of arm (z∈[8,22]); the 12-tooth idler fits on idler_axle and rotates (z∈[8,16]), meshing externally with sun.
+    - earth_axle is inserted in the X=64 hole of arm and rotates about Z (z∈[8,34]); the 16-tooth earth_gear (z∈[8,16]) is fixed on it and meshes externally with idler;
+      the 8 mm hole of earth (z∈[22,28]) and the 8 mm hole of moon_arm (z∈[28,34]) are also fixed on earth_axle.
+    - moon_pin is fixed in the 6 mm hole of moon_arm (z∈[28,40]); the hole of moon is fixed on moon_pin (z∈[34,40]). All gears have module 2.
+    - For 3 motor revolutions the planet arm turns 1 revolution in the opposite direction; the absolute speed of the earth is 1/2 of the planet-arm speed, in the opposite direction (the same direction as the motor). Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (3 motor revolutions, exactly one revolution of the planet arm), confirm there is no interference, then save.
+  oscillating_fan: |
+    Assemble the oscillation mechanism of an oscillating fan: the motor drives the crank through a two-stage 12/36 gear reduction (overall ratio 9), and crank—coupler—rocker makes the fan head swing back and forth. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole (0,0), intermediate shaft hole (-48,0), motor shaft hole (-48,-48), oscillation pivot hole (80,0), all of diameter 10.
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-8,8]); the 12-tooth motor_pinion is fixed on it (z∈[-8,0]).
+    - mid_shaft passes through the intermediate shaft hole and rotates about Z (z∈[-16,8]); the 36-tooth mid_gear (z∈[-8,0]) and the 12-tooth mid_pinion (z∈[-16,-8]) are fixed on it;
+      motor_pinion meshes externally with mid_gear (module 2, center distance 48).
+    - crank_shaft passes through the crank shaft hole and rotates about Z (z∈[-16,14]); the 36-tooth crank_gear (z∈[-16,-8]) is fixed on it and meshes externally with mid_pinion (center distance 48);
+      the 10 mm hole of crank is fixed on it (z∈[8,14]). crank_pin is fixed in the 8 mm hole of crank (z∈[8,20]).
+    - The origin hole of coupler fits on crank_pin and rotates (z∈[14,20]). pivot is fixed in the oscillation pivot hole (z∈[0,32]);
+      the 10 mm hole of rocker fits on pivot and rotates (z∈[20,26]); the center hole of head also fits on pivot (z∈[26,32]) and is fixed to rocker.
+    - rocker_pin is fixed in the 8 mm hole of rocker (z∈[14,26]), and the other hole of coupler fits on rocker_pin. rocker_pin is on the upper side of the oscillation pivot (left-hand branch).
+    - Crank 20, coupler 70, rocker 40, ground link 80. Over one full crank revolution the fan head swings by about 60.1°. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on crank_shaft (one full turn), confirm there is no interference, then save.
+  palletizing_robot: |
+    Assemble the arm of a palletizing robot: the main arm and the forearm are each driven by one input (two coaxial rotating members at the shoulder), and the forearm is driven through a parallelogram linkage;
+    two further parallelogram leveling linkages keep the wrist flange level at all times. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Shoulder hole S=(0,0) of diameter 10, leveling hinge hole F=(-30,0) of diameter 6.
+      s_pin is fixed in hole S (z∈[0,20]), and f1_pin in hole F (z∈[0,14]).
+    - The 10 mm hole of lower (main arm, length 120) fits on s_pin and rotates (z∈[8,14]); e_pin is fixed in the 8 mm hole of lower (z∈[8,26]), called elbow point E.
+    - The 10 mm hole of crank (length 30) also fits on s_pin and rotates (z∈[14,20]); k_pin is fixed in the 6 mm hole of crank (z∈[14,32]).
+    - The X=30 hole of upper (forearm, three holes: 0, 30, 170) fits on e_pin and rotates (z∈[20,26]); r_pin is fixed in the origin hole of upper (z∈[20,32]).
+      The two holes of drive (length 120) fit on k_pin and r_pin respectively (z∈[26,32]), so crank and the rear extension of upper always stay parallel.
+    - The 8 mm hole of tri (triangle plate, holes (0,0) 8 mm, (-30,0) and (0,-30) 6 mm) fits on e_pin and rotates (z∈[14,20]); t1_pin and t2_pin are fixed in its (-30,0) and (0,-30) holes respectively
+      (t1_pin z∈[8,20], t2_pin z∈[14,26]). The two holes of lev1 (length 120) fit on f1_pin and t1_pin respectively (z∈[8,14]), so tri never rotates.
+    - w_pin is fixed in the X=170 hole of upper (wrist point W, z∈[8,26]); the origin hole of wrist (holes (0,0) and (0,-30)) fits on w_pin (z∈[8,14]);
+      the origin hole of lev2 (length 140) fits on t2_pin (z∈[20,26]), w2_pin is fixed in the other hole of lev2 (z∈[8,26]), and the (0,-30) hole of wrist fits on w2_pin. wrist never rotates.
+    - Keep the two rotations of the main arm and the forearm free (mobility 2 for the whole robot); do not fix them. No parts may interfere. Save when assembled.
+  pantograph: |
+    Assemble a 2x pantograph (parallelogram linkage). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8], pivot hole at (0,0). pin_o is fixed in the pivot hole (z∈[0,14]); the origin hole of bar1 fits on pin_o and rotates (z∈[8,14]).
+    - pin_c and pin_a are fixed in the X=60 and X=120 holes of bar1 respectively (z∈[8,20]).
+    - The origin hole of bar2 fits on pin_a and rotates (z∈[14,20]); the origin hole of bar3 fits on pin_c and rotates (z∈[14,20]).
+    - pin_d is fixed in the X=60 hole of bar2 (z∈[14,26]), and pin_t in the X=60 hole of bar3 (z∈[14,26]);
+      the two end holes of bar4 fit on pin_t and pin_d respectively (z∈[20,26]). bar3 is parallel to bar2 and bar4 parallel to bar1,
+      and the far end of bar3 (tracing point T) and the far end of bar2 (pen tip P) always satisfy P = 2·T (with the pivot as origin).
+    - Keep the two rotations free (mobility 2); do not fix them. The bars must not interfere with each other. Save when assembled.
+  parallel_gripper: |
+    Assemble a parallelogram gripper (each of the left and right fingers is guided by its own parallelogram linkage; the two fingers are independent). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8], left hinge holes (-60,0) and (-60,30), right hinge holes (60,0) and (60,30).
+    - base_pin_lo_l / base_pin_up_l / base_pin_lo_r / base_pin_up_r are fixed in these four holes in that order (z∈[0,14]).
+    - The origin holes of lower_l and upper_l fit on the two left base pins respectively and rotate, and lower_r and upper_r on the two right ones (z∈[8,14]);
+      all four levers initially point toward the center line of the mechanism (the left ones toward +X, the right ones toward −X).
+    - link_pin_lo_* / link_pin_up_* are fixed in the X=40 holes of the corresponding levers (z∈[8,20]).
+    - The origin hole of finger_l fits on link_pin_lo_l and its X=30 hole on link_pin_up_l (z∈[14,20]), with the fingertip pointing to +Y; finger_r is connected to the right side in the same way.
+      On each side the levers, the finger plate and the base form a parallelogram, so the finger plate always translates vertically.
+    - Each finger has 1 degree of freedom (mobility 2 for the whole gripper); do not fix them. No parts may interfere. Save when assembled.
+  peaucellier_linkage: |
+    Assemble a Peaucellier–Lipkin straight-line linkage: the inversor turns the circular arc of the crank end point into a straight line at the pen tip, which always stays on the vertical line x=93.75. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Frame hinge hole O=(0,0) and crank shaft hole C=(40,0), diameter 8.
+    - o_pin is fixed in hole O (z∈[0,20]); c_pin is fixed in hole C (z∈[0,14]).
+    - The 8 mm hole of crank (length 40) fits on c_pin and rotates (z∈[8,14]); q_pin is fixed in the 6 mm hole of crank (z∈[8,26]); call this point Q.
+    - The 8 mm origin holes of ob and od (length 100) both fit on o_pin and rotate: ob at z∈[8,14], od at z∈[14,20]; b_pin and d_pin are fixed in the 6 mm holes of ob and od respectively (z∈[8,26]),
+      called B and D. B is on the left of line OQ (the counterclockwise side) and D on the right.
+    - The four rhombus sides (length 50): qb (z∈[14,20]) connects Q—B and qd (z∈[20,26]) connects Q—D, both with their origin holes at Q; bp (z∈[20,26]) has its origin hole at B, and dp (z∈[8,14]) at D.
+    - p_pin (the pen) is fixed in the other hole of dp (z∈[8,32]), and the other hole of bp also fits on p_pin; call it P.
+    - Keep the 1 degree of freedom of the crank rotation free (mobility 1 for the whole linkage); do not fix it. No parts may interfere. Save when assembled.
+  planetary_carrier: |
+    Assemble a single-stage planetary reducer (ring fixed, carrier output). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], main bearing hole (0,0) of diameter 10. The 48-tooth internal ring gear ring is fixed on frame, coaxial with the main bearing hole (z∈[8,16]).
+    - input_shaft passes through the main bearing hole and rotates about Z (z∈[-10,16]); the 12-tooth sun is fixed on it (z∈[8,16]).
+    - output_shaft is coaxial with the main bearing hole and rotates about Z (z∈[16,36]); the center hole of carrier is fixed on output_shaft (z∈[16,22]).
+    - planet_pin is fixed in the 6 mm offset hole of carrier and extends toward −Z (z∈[8,22]); the 18-tooth planet fits on planet_pin and rotates (z∈[8,16]),
+      meshing externally with sun and internally with ring at the same time (module 2, center distance 30).
+    - Ratio 5: when input_shaft turns 5 revolutions, carrier turns 1 revolution in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
+  planetary_mixer: |
+    Assemble a planetary mixer: the sun gear is fixed, the motor drives the planet carrier around through a pinion, and two planets roll around the sun, carrying the beaters so that they orbit and spin at the same time. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Center hole (0,0) and motor shaft hole (-64,0), diameter 10.
+    - post is fixed in the center hole (z∈[0,30]); the 24-tooth sun is fixed on post (z∈[16,24]).
+    - The 48-tooth carrier_gear fits on post and rotates (z∈[8,16]); the X=48 hole of arm (three holes: 0, 48, 96) fits on post (z∈[24,30]) and is fixed to carrier_gear.
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,16]); the 16-tooth pinion (z∈[8,16]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with carrier_gear (module 2, center distance 64).
+    - Two planet sets: axle_a and axle_b are inserted in the X=0 and X=96 holes of arm respectively and rotate about Z (z∈[16,36]); the 24-tooth planet_a/planet_b are fixed on the corresponding axles (z∈[16,24]),
+      and both mesh externally with sun (center distance 48); the 8 mm holes of beater_a/beater_b are fixed on the corresponding axles (z∈[30,36]).
+    - For 3 motor revolutions the carrier turns 1 revolution in the opposite direction; the absolute speed of the planets is 2 times the carrier speed, in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (3 motor revolutions, exactly one revolution of the carrier), confirm there is no interference, then save.
+  projector: |
+    Assemble a film projector drive. Do not treat the insertion coordinates as the final poses.
+    - frame is fixed. The four shafts pass through the four bearing holes of frame and each rotates about Z: drive_shaft (0,0), idler_shaft (31.5,0),
+      shutter_shaft (63,0), sprocket_shaft (0,-60).
+    - First layer (in front of the plate, one axial layer): drive_gear on drive_shaft, idler_gear on idler_shaft, shutter_gear on shutter_shaft;
+      the 24-tooth drive_gear meshes externally with the 18-tooth idler_gear, which in turn meshes externally with the 24-tooth shutter_gear, so the shutter turns 1:1 with the drive shaft in the same direction.
+    - Second layer (outside the first layer): drive_pinion (16 teeth) on drive_shaft meshes externally with the 64-tooth sprocket_gear on sprocket_shaft, reducing the sprocket shaft 4:1 in the opposite direction.
+    - The shutter disk shutter sits at the outermost end of shutter_shaft; the sprocket drum sprocket sits at the end of sprocket_shaft behind the plate.
+    - Every gear, the shutter disk and the sprocket drum turn 1:1 with their shafts. No parts may interfere.
+    Run check_motion on drive_shaft (one full turn), confirm there is no interference, then save.
+  pumpjack: |
+    Assemble a beam pumping unit (pumpjack; a gear reduction drives the crank, and a crank-rocker mechanism swings the walking beam). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Bearing holes: motor shaft (-50,0), crank shaft (0,0); beam pivot hole (-30,90).
+    - motor_shaft passes through the (-50,0) hole and rotates about Z (z∈[-10,16]); the 10-tooth pinion is fixed on it (z∈[8,16]).
+    - crank_shaft passes through the (0,0) hole and rotates about Z (z∈[-10,22]); the 30-tooth bull_gear (z∈[8,16]) and the 10 mm hole of crank (z∈[16,22])
+      are both fixed on crank_shaft. pinion meshes externally with bull_gear (module 2.5, center distance 50), reduction ratio 3.
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[16,28]); one end of pitman rotates about crank_pin (z∈[22,28]);
+      pitman_pin is fixed in the hole at the other end of pitman (z∈[22,34]).
+    - pivot_pin is fixed in the (-30,90) hole of frame (z∈[0,34]); the X=50 hole of beam fits on pivot_pin and rotates (z∈[28,34]),
+      the X=0 hole of beam fits on pitman_pin, and the X=130 end (horse head) extends to the other side of pivot_pin.
+      Crank 20, connecting rod 90, rear beam arm 50, ground link 94.9; the X=0 end of beam is on the +X side of pivot_pin.
+    - Over a full crank revolution the walking beam oscillates by about 47.7°. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
+  quick_return_shaper: |
+    Assemble the quick-return mechanism of a shaping machine: the crank drives a block that slides on a slotted lever, and the top of the lever pushes the ram back and forth through a link, with a slow cutting stroke and a fast return stroke. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole (0,0) and motor shaft hole (-48,0) of diameter 10, lever pivot hole (0,-60) of diameter 8.
+    - crank_shaft passes through the (0,0) hole and rotates about Z (z∈[-8,14]); the 36-tooth crank_gear is fixed on it (z∈[-8,0]), and the 10 mm hole of crank is fixed on it (z∈[8,14]).
+      crank_pin is fixed in the 8 mm hole of crank (z∈[8,20]).
+    - motor_shaft passes through the (-48,0) hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it.
+      pinion meshes externally with crank_gear (module 2, center distance 48), reduction ratio 3.
+    - pivot is fixed in the (0,-60) hole (z∈[0,26]); the 8 mm hole of lever fits on pivot and rotates (z∈[20,26]).
+    - The hole of block fits on crank_pin and rotates (z∈[14,20]), and block can only slide along the body of lever: the hole center of block always stays on the line through the two holes of lever, with their long sides parallel.
+    - tip_pin is fixed in the 6 mm hole of lever (z∈[20,32]); the origin hole of rod fits on tip_pin and rotates (z∈[26,32]);
+      ram_pin is fixed in the other hole of rod (z∈[26,38]); the hole of ram fits on ram_pin and rotates (z∈[32,38]), and ram can only move along the X direction of frame,
+      with its hole center always on the line y=95 (the lower face of ram is flush with the upper face y=87 of frame), on the +X side of tip_pin.
+    - Crank 25, lever 140 (pivot 60 from the crank shaft), link 50. Over one full crank revolution: lever swing about 49.2°, ram stroke about 116.7 mm. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on crank_shaft (one full turn), confirm there is no interference, then save.
+  radial_engine: |
+    Assemble a four-cylinder radial engine: one master rod plus three articulated rods, with the four cylinders arranged in a cross along ±X and ±Y and sharing one crank pin. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], crankshaft hole (0,0) of diameter 10. shaft passes through this hole and rotates about Z (z∈[-14,14]);
+      behind the plate the center hole of prop is fixed on shaft (z∈[-14,-8]); in front of the plate the 10 mm hole of crank is fixed on shaft (z∈[8,14]).
+    - crank_pin is fixed in the 8 mm hole of crank (z∈[8,26]). The 8 mm center hole of flange fits on crank_pin and rotates (z∈[14,20]);
+      the 8 mm hole of master also fits on crank_pin (z∈[20,26]) and is fixed to flange: the body of master points along the local +X direction of flange.
+    - Top cylinder: wrist_n is fixed in the 6 mm hole of master (z∈[20,32]), and the hole of piston_n fits on wrist_n and rotates (z∈[26,32]);
+      it can only move along the Y direction of frame, with its hole center always on the line x=0, on the +Y side of the crankshaft.
+    - The three 6 mm holes of flange (local (0,-26), (0,26), (-26,0)) each hold one hinge pin knuckle_e, knuckle_w, knuckle_s (z∈[14,26]).
+      The origin holes of the articulated rods rod_e, rod_w, rod_s fit on these three pins respectively and rotate (z∈[20,26]); wrist_e/w/s are fixed in the other holes of the articulated rods (z∈[20,32]);
+      the holes of piston_e/w/s fit on the corresponding wrist pins and rotate (z∈[26,32]).
+    - The hole center of piston_e always stays on the line y=0, +X side; piston_w on the line y=0, −X side; piston_s on the line x=0, −Y side (each can only move along its own guide).
+    - Crank 15, master rod 70, articulated rods 44, flange hinge-hole radius 26. The four cylinder strokes are about top 30.0, right 30.2, left 30.2 and bottom 30.0 mm.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  robot_finger: |
+    Assemble a linkage-driven three-phalanx robot finger: only the proximal phalanx is driven, and the middle and distal phalanges follow through two crossed (anti-parallelogram) coupling links, so the whole finger flexes. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - palm is fixed, z∈[0,8]: knuckle joint hole M=(0,0) of diameter 8, coupling hinge hole G0=(14,0) of diameter 4. m_pin is fixed in hole M (z∈[0,20]), and g0_pin in hole G0 (z∈[0,14]).
+    - The origin hole of p1 (proximal phalanx, holes (0,0) and (50,0) of diameter 8, (50,-14) of diameter 4) fits on m_pin and rotates (z∈[14,20]);
+      j1_pin is fixed in the (50,0) hole of p1 (z∈[14,26]), and g1_pin in the 4 mm hole of p1 (z∈[8,20]).
+    - The origin hole of p2 (middle phalanx, holes (0,0) and (40,0) of diameter 8, (-7.27,11.96) of diameter 4) fits on j1_pin and rotates (z∈[20,26]);
+      h1_pin is fixed in the 4 mm hole of p2 (z∈[8,26]), and j2_pin in the (40,0) hole of p2 (z∈[14,26]).
+    - The origin hole of p3 (distal phalanx, hole (0,0) of diameter 8, (-8.73,10.94) of diameter 4, fingertip at local (30,0)) fits on j2_pin and rotates (z∈[14,20]); h2_pin is fixed in the 4 mm hole of p3 (z∈[8,20]).
+    - The two holes of link1 (length 50) fit on g0_pin and h1_pin respectively (z∈[8,14]); the two holes of link2 (length 40) fit on g1_pin and h2_pin respectively (z∈[8,14]).
+      Both coupling links cross the adjacent phalanx (anti-parallelogram), so when the proximal phalanx flexes toward +X the middle and distal phalanges flex toward the same side; when straight, the finger points along +Y.
+    - Keep the 1 degree of freedom of the proximal-phalanx rotation free (mobility 1 for the whole finger); do not fix it. No parts may interfere. Save when assembled.
+  scara_arm: |
+    Assemble a SCARA robot arm. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,10], center hole at (0,0). column is fixed in the center hole (z∈[0,40]).
+    - The origin hole of upper_arm fits on column and rotates about Z (z∈[30,40]); elbow_pin is fixed in the X=150 hole of upper_arm (z∈[30,50]).
+    - The origin hole of forearm fits on elbow_pin and rotates about Z (z∈[40,50]).
+    - quill is inserted in the X=120 hole of forearm and can move up and down along Z and rotate about its own axis (cylindrical pair); initially z∈[0,100].
+    - Keep the two rotations, the vertical travel and the quill rotation free (mobility 4 for the whole arm); do not fix them. No parts may interfere. Save when assembled.
+  scissor_lift: |
+    Assemble a three-stage scissor lift: the bottom slider moves horizontally, the three stages of scissor arms open and close together, and the platform rises and falls while staying level. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame (a vertical upright plate in the XY plane) is fixed, z∈[0,8], bottom hinge hole (0,0) of diameter 6. Every scissor arm is a three-hole strip (hole spacing 60, length 120) with hole diameter 6.
+    - base_pin is fixed in the bottom hinge hole (z∈[0,20]). The origin hole of a1 fits on base_pin and rotates (z∈[14,20]).
+    - For each stage k=1,2,3: a_k is at z∈[14,20] and b_k at z∈[20,26]; the middle pin c_k is fixed in the middle hole of a_k (z∈[14,26]), and the middle hole of b_k fits on c_k, so the two arms cross as an X.
+      a_k runs from lower left to upper right, b_k from lower right to upper left; the left hinge points are all at x=0, and the right hinge points lie on one vertical line.
+    - slider_pin is fixed in the origin hole of b1 (z∈[8,26]); the hole of slider fits on slider_pin and rotates (z∈[8,14]); slider can only move along the X direction of frame, with its hole center always at y=0.
+    - Between stages: jl1 and jl2 are fixed in the end holes of b1 and b2 respectively (left side, z∈[14,26]), and the origin holes of a2 and a3 fit on them in turn;
+      jr1 and jr2 are fixed in the end holes of a1 and a2 respectively (right side, z∈[14,26]), and the origin holes of b2 and b3 fit on them in turn.
+    - Top: top_pin is fixed in the end hole of b3 (z∈[20,32]), and the hole of platform fits on it and rotates (z∈[26,32], with the long side extending to the right along X);
+      tb_pin is fixed in the end hole of a3 (z∈[14,26]), and the hole of tblock fits on it and rotates (z∈[20,26]); tblock can only slide along the long side of platform, with its hole center on the center line of the long side of platform.
+    - Keep the 1 lifting degree of freedom free (mobility 1 for the whole lift); do not fix the slider position. No parts may interfere. Save when assembled.
+  sewing_machine: |
+    Assemble the main drive of a sewing machine. Do not treat the insertion coordinates as the final poses.
+    - frame is fixed. The main bearing hole is at the origin; the needle-bar slider should reciprocate along +Y of frame.
+    - main_shaft passes through the main bearing hole and rotates about Z; the big end of crank and the 10 mm holes of main_gear and feed_crank all turn 1:1 with main_shaft.
+    - crank_pin is fixed in the small end of crank; one end of needle_rod rotates about crank_pin and the other end about needle_pin;
+      needle_pin is fixed in the center hole of needle_bar; needle_bar can only move along the Y direction of frame. For one crank revolution the needle-bar stroke is 36 mm.
+    - hook_shaft passes through the hook bearing hole at (-45,0) and rotates about Z; hook_gear and hook turn 1:1 with hook_shaft.
+      The 40-tooth main_gear meshes externally with the 20-tooth hook_gear (center distance 45 mm), so the hook turns at double speed in the opposite direction.
+    - rocker_pin is fixed in the rocker pin hole at (36,-27); one end of feed_rocker rotates about rocker_pin;
+      one end of feed_coupler rotates about the 6 mm hole of feed_crank and the other end about the hole at the other end of feed_rocker, forming a crank-rocker four-bar.
+    - The needle-bar mechanism is in front of the plate (+Z), and the gears, hook and feed four-bar are behind the plate (−Z); the layers must not interfere. frame occupies z∈[0,8]; axial positions of the parts:
+      in front of the plate crank [8,14], needle_rod [14,20], needle_bar [20,50];
+      behind the plate main_gear and hook_gear [-12,-4], feed_crank [-18,-12], feed_coupler [-24,-18], feed_rocker [-30,-24], hook [-20,-12];
+      main_shaft [-18,14] (it must not reach into the feed_coupler layer, otherwise the coupler sweeps across the main shaft), hook_shaft [-20,12].
+    Run check_motion on main_shaft (one full turn), confirm there is no interference, then save.
+  spirograph: |
+    Assemble a spirograph (the internal ring gear is fixed, and two planets roll inside it, each carrying a pen that draws a hypotrochoid pattern). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Center hole (0,0) and motor shaft hole (0,-60), diameter 10. The 60-tooth internal ring gear ring (module 1.5) is fixed on frame, coaxial with the center hole (z∈[8,14]).
+    - carrier_shaft passes through the center hole and rotates about Z (z∈[-8,20]); the 45-tooth carrier_gear (module 2) is fixed on it (z∈[-8,0]);
+      the X=30 hole of arm (three holes: 0, 30, 60) is fixed on carrier_shaft (z∈[14,20]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 15-tooth pinion (module 2, z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with carrier_gear (center distance 60).
+    - axle_a and axle_b are inserted in the X=0 and X=60 holes of arm respectively and rotate about Z (z∈[8,26]); the 20-tooth planet_a/planet_b (module 1.5) are fixed on the corresponding axles (z∈[8,14]),
+      and both mesh internally with ring (center distance 30).
+    - The 6 mm holes of pen_arm_a (length 24) and pen_arm_b (length 12) are fixed on axle_a and axle_b respectively (z∈[20,26]); pen_a and pen_b are fixed in the 4 mm holes at the other ends of the pen arms (z∈[20,36]).
+    - For 3 motor revolutions the carrier turns 1 revolution in the opposite direction; the absolute speed of the planets is 2 times the carrier speed, in the opposite direction (the same direction as the motor). Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
+  star_reducer: |
+    Assemble a star gear reducer (intermediate gear axle fixed, internal ring gear as output). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], main bearing hole (0,0) of diameter 10, intermediate-gear pin hole (30,0) of diameter 6.
+    - input_shaft passes through the (0,0) hole and rotates about Z (z∈[-10,16]); the 12-tooth sun is fixed on it (z∈[8,16]).
+    - planet_pin is fixed in the (30,0) hole (z∈[0,16]); the 18-tooth planet fits on planet_pin and rotates (z∈[8,16]).
+    - output_shaft is coaxial with the main bearing hole and rotates about Z (z∈[16,36]); the center hole of cover (z∈[16,22]) and the 48-tooth internal ring gear ring (z∈[8,16])
+      are both fixed on output_shaft.
+    - sun meshes externally with planet, and planet internally with ring (module 2, center distance 30 for both). The output turns at 1/4 of the input speed, in the opposite direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
+  toggle_clamp: |
+    Assemble a toggle clamp (four-bar linkage: clamp arm, link, handle). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8], clamp-arm hinge hole (0,0), handle hinge hole (60,-20).
+    - pin_a is fixed in the (0,0) hole (z∈[0,14]), and the origin hole of arm fits on it and rotates (z∈[8,14]); pin_j is fixed in the X=30 hole of arm (z∈[8,20]).
+    - pin_h is fixed in the (60,-20) hole (z∈[0,26]), and the origin hole of handle fits on it and rotates (z∈[20,26]); pin_k is fixed in the X=25 hole of handle (z∈[14,26]).
+    - The two end holes of link fit on pin_j and pin_k respectively (z∈[14,20]). Clamp arm 30, link 40, handle 25, ground link 63.25;
+      the hinge point J between the link and the clamp arm is above the line through A and K (+Y side).
+    - The mechanism has mobility 1; do not fix any angle. No parts may interfere. Save when assembled.
+  turntable: |
+    Assemble a turntable driven by an internal ring gear. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], holes at (0,0) and (36,0), both of diameter 10 mm. spindle is fixed in the (0,0) hole (z∈[0,22]).
+    - pinion_shaft passes through the (36,0) hole and rotates about Z (z∈[-10,16]); the 12-tooth pinion is fixed on it (z∈[8,16]).
+    - The center hole of table fits on spindle and rotates about Z (z∈[16,22]); the 48-tooth internal ring gear ring is fixed under table (z∈[8,16]), coaxial with table.
+    - pinion meshes internally with ring (module 2, center distance 36); the turntable turns at 1/4 of the pinion speed, in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on pinion_shaft (one full turn), confirm there is no interference, then save.
+  twin_pump: |
+    Assemble a twin-cylinder reciprocating pump (the two cylinders share one crankshaft, with the two cranks 180° apart). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], crank bearing hole at the origin. shaft passes through the bearing hole and rotates about Z (z∈[-6,14]).
+    - Front cylinder (in front of the plate, +Z side): the 10 mm hole of crank_a is fixed on shaft (z∈[8,14]); crank_pin_a is fixed in the 6 mm hole of crank_a (z∈[8,20]);
+      one end of rod_a rotates about crank_pin_a (z∈[14,20]); wrist_pin_a is fixed in the hole at the other end of rod_a (z∈[14,26]);
+      the hole of piston_a fits on wrist_pin_a and rotates (z∈[20,26]).
+    - Rear cylinder (behind the plate, −Z side): the 10 mm hole of crank_b is fixed on shaft (z∈[-6,0]), with the crank pointing opposite to crank_a (180° apart);
+      crank_pin_b is fixed in the 6 mm hole of crank_b (z∈[-12,0]); one end of rod_b rotates about crank_pin_b (z∈[-12,-6]);
+      wrist_pin_b is fixed in the hole at the other end of rod_b (z∈[-18,-6]); the hole of piston_b fits on wrist_pin_b and rotates (z∈[-18,-12]).
+    - Both pistons can only move along the Y direction of frame, with their hole centers always on the line x=0, on the +Y side of the crankshaft.
+    - Crank 15, connecting rod 60, stroke 30 mm per cylinder; the two pistons reciprocate in antiphase.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  umbrella: |
+    Assemble a folding umbrella frame (two symmetric ribs). Do not treat the insertion coordinates as the final poses.
+    - shaft is fixed, axis along Z, lower end at Z=0.
+    - hub fits on shaft and is fixed to it; the axes of the two hinge holes of hub are at z=340 (the front_plane of hub is 340 mm from the lower end of shaft).
+    - runner fits on shaft and can only slide along shaft (it cannot rotate about shaft; this is constrained by the two stretchers).
+    - The (0,0) holes of rib_a and rib_b are hinged on the two side hinge holes of hub respectively, lying against the ±Y side faces of hub, with the ribs pointing outward (away from the shaft).
+    - One end of stretcher_a and stretcher_b is hinged on the two side hinge holes of runner (lying against the ±Y side faces of runner), and the other end on the (120,0) hole of the rib on the same side.
+    - The whole frame has only one degree of freedom: sliding runner up and down opens and closes the ribs. Do not constrain the position of runner. No parts may interfere. Save when assembled.
+  wankel_rotary: |
+    Assemble a kinematic model of a Wankel rotary engine: the eccentric shaft carries the rotor around, the 36-tooth internal ring gear on the rotor rolls around the fixed 24-tooth phasing gear,
+    the rotor spins at 1/3 of the eccentric-shaft speed in the same direction, and the three apexes trace an epitrochoid housing. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], center hole (0,0) of diameter 10. The 24-tooth stat is fixed on frame, coaxial with the center hole (z∈[8,16]).
+    - shaft passes through the center hole (and the hole of stat) and rotates about Z (z∈[-14,22]); the center hole of flywheel is fixed on it (z∈[-14,-8]),
+      and the 10 mm hole of crank is fixed on it (z∈[16,22]). ecc_pin is fixed in the 8 mm hole of crank (eccentricity 12, z∈[16,28]).
+    - The 8 mm center hole of rotor (rotor plate) fits on ecc_pin and rotates (z∈[22,28]); the 36-tooth internal ring gear ring is fixed coaxially to rotor (z∈[8,16]).
+      ring meshes internally with stat (module 2, center distance 12).
+    - The three 6 mm holes of rotor each hold one apex-seal pin apex_1, apex_2, apex_3 (z∈[22,34]); apex_1 corresponds to the local (0,40) hole.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
+  wiper_linkage: |
+    Assemble a dual-arm windshield wiper linkage. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Motor bearing hole (0,0), primary wiper-arm pivot hole (60,0), secondary wiper-arm pivot hole (160,0).
+    - motor_shaft passes through the (0,0) hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on motor_shaft (z∈[8,14]).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of link1 rotates about crank_pin (z∈[14,20]);
+      link1_pin is fixed in the hole at the other end of link1 (z∈[14,26]).
+    - arm1_pin and arm2_pin are fixed in the (60,0) and (160,0) holes of frame respectively (z∈[0,26]); the origin holes of arm1 and arm2 fit on them respectively and rotate (z∈[20,26]).
+      The X=40 hole of arm1 fits on link1_pin: a crank-rocker with crank 15, coupler 50, rocker 40 and ground link 60, with the wiper arms on the +Y side.
+    - link2_pin_a and link2_pin_b are fixed in the two end holes of link2 respectively (z∈[20,32]), with link2 at z∈[26,32];
+      link2_pin_a rotates in the X=25 hole of arm1 and link2_pin_b in the X=25 hole of arm2, so the two wiper arms form a parallelogram and always swing in parallel.
+    - Over a full crank revolution each wiper arm swings by about 44.2°.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.

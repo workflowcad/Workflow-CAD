@@ -8,29 +8,45 @@ parts:
   prompt: |
     创建泵体板：在 front_plane 上画矩形，X 从 -40 到 40 mm，Y 从 -30 到 110 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the pump body plate: on front_plane draw a rectangle with X from -40 to 40 mm and Y from -30 to 110 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm. Do not shell.
 - id: tp_shaft
   extra_tools: []
   prompt: |
     创建曲轴：直径 10 mm、长 20 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crankshaft: a cylinder 10 mm in diameter and 20 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tp_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 16 mm，两端半圆的圆心分别在原点和 (15,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=15 处直径 6 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 16 mm wide, with the end-arc centers at the origin and at (15,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=15 diameter 6 mm.
 - id: tp_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tp_rod
   extra_tools: []
   prompt: |
     创建连杆：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (60,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=60 处直径 6 mm。
+  prompt_en: |
+    Create the link: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (60,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=60 diameter 6 mm.
 - id: tp_piston
   extra_tools: []
   prompt: |
     创建活塞：在 front_plane 上画矩形，X 从 -10 到 10 mm，Y 从 -12 到 12 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the piston: on front_plane draw a rectangle with X from -10 to 10 mm and Y from -12 to 12 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 gold_roles:
   frame: tp_frame
   shaft: tp_shaft
@@ -57,6 +73,18 @@ assembly:
     - 两个活塞都只能沿 frame 的 Y 方向移动，孔心始终在 x=0 的直线上、曲轴 +Y 侧。
     - 曲柄 15、连杆 60，每缸行程 30 mm，两活塞反相往复。
     对 shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a twin-cylinder reciprocating pump (the two cylinders share one crankshaft, with the two cranks 180° apart). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], crank bearing hole at the origin. shaft passes through the bearing hole and rotates about Z (z∈[-6,14]).
+    - Front cylinder (in front of the plate, +Z side): the 10 mm hole of crank_a is fixed on shaft (z∈[8,14]); crank_pin_a is fixed in the 6 mm hole of crank_a (z∈[8,20]);
+      one end of rod_a rotates about crank_pin_a (z∈[14,20]); wrist_pin_a is fixed in the hole at the other end of rod_a (z∈[14,26]);
+      the hole of piston_a fits on wrist_pin_a and rotates (z∈[20,26]).
+    - Rear cylinder (behind the plate, −Z side): the 10 mm hole of crank_b is fixed on shaft (z∈[-6,0]), with the crank pointing opposite to crank_a (180° apart);
+      crank_pin_b is fixed in the 6 mm hole of crank_b (z∈[-12,0]); one end of rod_b rotates about crank_pin_b (z∈[-12,-6]);
+      wrist_pin_b is fixed in the hole at the other end of rod_b (z∈[-18,-6]); the hole of piston_b fits on wrist_pin_b and rotates (z∈[-18,-12]).
+    - Both pistons can only move along the Y direction of frame, with their hole centers always on the line x=0, on the +Y side of the crankshaft.
+    - Crank 15, connecting rod 60, stroke 30 mm per cylinder; the two pistons reciprocate in antiphase.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: shaft
   sweep_deg: 360

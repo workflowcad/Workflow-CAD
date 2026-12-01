@@ -8,61 +8,91 @@ parts:
   prompt: |
     创建底板：在 front_plane 上画矩形，X 从 -90 到 90 mm，Y 从 -110 到 80 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(0,-60) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the bottom plate: on front_plane draw a rectangle with X from -90 to 90 mm and Y from -110 to 80 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (0,-60) diameter 10 mm. Do not shell.
 - id: sg_carrier_shaft
   extra_tools: []
   prompt: |
     创建行星架轴：直径 10 mm、长 28 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the carrier shaft: a cylinder 10 mm in diameter and 28 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sg_carrier_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 45，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 45 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: sg_motor_shaft
   extra_tools: []
   prompt: |
     创建电机轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the motor shaft: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sg_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 15，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 15 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: sg_handwheel
   extra_tools: []
   prompt: |
     创建手轮：外径 40 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(12,0) 直径 6 mm。
+  prompt_en: |
+    Create the handwheel: a disk with outer diameter 40 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (12,0) diameter 6 mm.
 - id: sg_ring
   extra_tools:
   - internal_gear
   prompt: |
     创建渐开线内齿圈，模数 1.5 mm，齿数 60，压力角 30°，齿宽 6 mm，外径 110 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 internal_gear。
+  prompt_en: |
+    Create an involute internal ring gear: module 1.5 mm, 60 teeth, pressure angle 30°, face width 6 mm, outer diameter 110 mm, axis along Z, extruded from Z=0 toward +Z. Prefer internal_gear.
 - id: sg_arm
   extra_tools: []
   prompt: |
     创建行星架：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (60,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=30 处直径 10 mm，X=60 处直径 6 mm。
+  prompt_en: |
+    Create the planet carrier: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (60,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=30 diameter 10 mm, at X=60 diameter 6 mm.
 - id: sg_planet
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 1.5 mm，齿数 20，压力角 30°，齿宽 6 mm，轴孔直径 6 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 1.5 mm, 20 teeth, pressure angle 30°, face width 6 mm, bore diameter 6 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: sg_axle
   extra_tools: []
   prompt: |
     创建行星轴：直径 6 mm、长 18 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the planet axle: a cylinder 6 mm in diameter and 18 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sg_pen_arm_a
   extra_tools: []
   prompt: |
     创建笔杆 A：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (24,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=24 处直径 4 mm。
+  prompt_en: |
+    Create the pen arm A: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (24,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=24 diameter 4 mm.
 - id: sg_pen_arm_b
   extra_tools: []
   prompt: |
     创建笔杆 B：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (12,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=12 处直径 4 mm。
+  prompt_en: |
+    Create the pen arm B: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (12,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=12 diameter 4 mm.
 - id: sg_pen
   extra_tools: []
   prompt: |
     创建笔：直径 4 mm、长 16 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the pen: a cylinder 4 mm in diameter and 16 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   frame: sg_frame
   carrier_shaft: sg_carrier_shaft
@@ -93,6 +123,18 @@ assembly:
     - pen_arm_a（长 24）、pen_arm_b（长 12）的 6 mm 孔分别固定在 axle_a、axle_b 上（z∈[20,26]）；pen_a、pen_b 固定在笔杆另一端 4 mm 孔里（z∈[20,36]）。
     - 电机转 3 圈行星架反向转 1 圈；行星轮绝对转速是行星架的 2 倍、反向（与电机同向）。各齿轮互不穿模，啮合齿相位要对上。
     对 motor_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a spirograph (the internal ring gear is fixed, and two planets roll inside it, each carrying a pen that draws a hypotrochoid pattern). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Center hole (0,0) and motor shaft hole (0,-60), diameter 10. The 60-tooth internal ring gear ring (module 1.5) is fixed on frame, coaxial with the center hole (z∈[8,14]).
+    - carrier_shaft passes through the center hole and rotates about Z (z∈[-8,20]); the 45-tooth carrier_gear (module 2) is fixed on it (z∈[-8,0]);
+      the X=30 hole of arm (three holes: 0, 30, 60) is fixed on carrier_shaft (z∈[14,20]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 15-tooth pinion (module 2, z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with carrier_gear (center distance 60).
+    - axle_a and axle_b are inserted in the X=0 and X=60 holes of arm respectively and rotate about Z (z∈[8,26]); the 20-tooth planet_a/planet_b (module 1.5) are fixed on the corresponding axles (z∈[8,14]),
+      and both mesh internally with ring (center distance 30).
+    - The 6 mm holes of pen_arm_a (length 24) and pen_arm_b (length 12) are fixed on axle_a and axle_b respectively (z∈[20,26]); pen_a and pen_b are fixed in the 4 mm holes at the other ends of the pen arms (z∈[20,36]).
+    - For 3 motor revolutions the carrier turns 1 revolution in the opposite direction; the absolute speed of the planets is 2 times the carrier speed, in the opposite direction (the same direction as the motor). Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: motor_shaft
   sweep_deg: 360

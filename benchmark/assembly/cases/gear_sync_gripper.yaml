@@ -8,43 +8,66 @@ parts:
   prompt: |
     创建夹爪底座：在 front_plane 上画矩形，X 从 -60 到 60 mm，Y 从 -30 到 25 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(-15,0) 直径 10 mm，(15,0) 直径 10 mm，(-40.3,5.9) 直径 6 mm，(40.3,5.9) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the gripper base: on front_plane draw a rectangle with X from -60 to 60 mm and Y from -30 to 25 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (-15,0) diameter 10 mm, (15,0) diameter 10 mm, (-40.3,5.9) diameter 6 mm, (40.3,5.9) diameter 6 mm. Do not shell.
 - id: gg_shaft
   extra_tools: []
   prompt: |
     创建齿轮轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the gear shaft: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gg_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 15，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 15 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: gg_drive
   extra_tools: []
   prompt: |
     创建主动摆杆：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=50 处直径 6 mm。
+  prompt_en: |
+    Create the driving lever: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=50 diameter 6 mm.
 - id: gg_idler
   extra_tools: []
   prompt: |
     创建从动摆杆：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=50 处直径 6 mm。
+  prompt_en: |
+    Create the driven lever: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=50 diameter 6 mm.
 - id: gg_pin22
   extra_tools: []
   prompt: |
     创建底座销：直径 6 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the base pin: a cylinder 6 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gg_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gg_finger_l
   extra_tools: []
   prompt: |
     创建左指：在 front_plane 上画矩形，X 从 -32 到 4 mm，Y 从 -70 到 12 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm，(-25.3,5.9) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the left finger: on front_plane draw a rectangle with X from -32 to 4 mm and Y from -70 to 12 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm, (-25.3,5.9) diameter 6 mm. Do not shell.
 - id: gg_finger_r
   extra_tools: []
   prompt: |
     创建右指：在 front_plane 上画矩形，X 从 -4 到 32 mm，Y 从 -70 到 12 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm，(25.3,5.9) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the right finger: on front_plane draw a rectangle with X from -4 to 32 mm and Y from -70 to 12 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm, (25.3,5.9) diameter 6 mm. Do not shell.
 gold_roles:
   base: gg_base
   shaft_l: gg_shaft
@@ -75,6 +98,17 @@ assembly:
     - finger_l 的 (0,0) 孔套在 fpin_dl 上、(-25.3,5.9) 孔套在 fpin_il 上（z∈[22,28]）；finger_r 的 (0,0) 孔套在 fpin_dr 上、
       (25.3,5.9) 孔套在 fpin_ir 上。两只摆杆都朝下（−Y 侧）偏外伸出，左右镜像对称，指尖朝下。
     - 开合这 1 个自由度保持自由（整机活动度 1），不要固定。各件互不穿模，装好后保存。
+  prompt_en: |
+    Assemble a gear-synchronized parallel gripper: the left and right driving levers are each fixed to a 15-tooth gear, and the two gears mesh directly and turn synchronously in opposite directions;
+    on each side "driving lever—driven lever—finger plate" form a parallelogram, so both fingers stay vertical and open and close symmetrically. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]: gear shaft holes (-15,0) and (15,0), diameter 10; driven-lever pivot holes (-40.3,5.9) and (40.3,5.9), diameter 6.
+    - shaft_l and shaft_r pass through the two gear shaft holes respectively and rotate about Z (z∈[0,22]); gear_l and gear_r are fixed on the corresponding shafts (z∈[8,16]) and mesh externally (module 2, center distance 30);
+      the 10 mm holes of drive_l and drive_r (length 50) are fixed on the corresponding shafts (z∈[16,22]).
+    - ipin_l and ipin_r are fixed in the two driven-lever pivot holes (z∈[0,22]); the origin holes of idler_l and idler_r (length 50) fit on them respectively and rotate (z∈[16,22]).
+    - fpin_dl and fpin_dr are fixed in the 6 mm holes of the two driving levers, fpin_il and fpin_ir in the other holes of the two driven levers (all at z∈[16,28]).
+    - The (0,0) hole of finger_l fits on fpin_dl and its (-25.3,5.9) hole on fpin_il (z∈[22,28]); the (0,0) hole of finger_r fits on fpin_dr and
+      its (25.3,5.9) hole on fpin_ir. All levers point downward (−Y side) and slightly outward, mirror-symmetric left and right, with the fingertips pointing down.
+    - Keep the 1 opening/closing degree of freedom free (mobility 1 for the whole gripper); do not fix it. No parts may interfere. Save when assembled.
 motion:
   mode: poses
   frame: base

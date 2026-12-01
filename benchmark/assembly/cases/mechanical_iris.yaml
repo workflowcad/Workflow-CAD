@@ -8,52 +8,79 @@ parts:
   prompt: |
     创建底座：在 front_plane 上画矩形，X 从 -80 到 80 mm，Y 从 -80 到 80 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(60,0) 直径 6 mm，(18.54,57.06) 直径 6 mm，(-48.54,35.27) 直径 6 mm，(-48.54,-35.27) 直径 6 mm，(18.54,-57.06) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the base: on front_plane draw a rectangle with X from -80 to 80 mm and Y from -80 to 80 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (60,0) diameter 6 mm, (18.54,57.06) diameter 6 mm, (-48.54,35.27) diameter 6 mm, (-48.54,-35.27) diameter 6 mm, (18.54,-57.06) diameter 6 mm. Do not shell.
 - id: ir_center
   extra_tools: []
   prompt: |
     创建中心轴：直径 10 mm、长 14 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the center shaft: a cylinder 10 mm in diameter and 14 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_actuator
   extra_tools: []
   prompt: |
     创建驱动环：外径 110 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(45,0) 直径 6 mm，(13.91,42.8) 直径 6 mm，(-36.41,26.45) 直径 6 mm，(-36.41,-26.45) 直径 6 mm，(13.91,-42.8) 直径 6 mm。
+  prompt_en: |
+    Create the drive ring: a disk with outer diameter 110 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (45,0) diameter 6 mm, (13.91,42.8) diameter 6 mm, (-36.41,26.45) diameter 6 mm, (-36.41,-26.45) diameter 6 mm, (13.91,-42.8) diameter 6 mm.
 - id: ir_blade
   extra_tools: []
   prompt: |
     创建叶片：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=25 处直径 6 mm。
+  prompt_en: |
+    Create the blade: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=25 diameter 6 mm.
 - id: ir_conn
   extra_tools: []
   prompt: |
     创建连杆：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (25,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=25 处直径 6 mm。
+  prompt_en: |
+    Create the link: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (25,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=25 diameter 6 mm.
 - id: ir_apin
   extra_tools: []
   prompt: |
     创建驱动销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the drive pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_bpin26
   extra_tools: []
   prompt: |
     创建叶片轴：直径 6 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pivot: a cylinder 6 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_qpin12
   extra_tools: []
   prompt: |
     创建叶片销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_bpin32
   extra_tools: []
   prompt: |
     创建叶片轴：直径 6 mm、长 32 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pivot: a cylinder 6 mm in diameter and 32 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_qpin18
   extra_tools: []
   prompt: |
     创建叶片销：直径 6 mm、长 18 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pin: a cylinder 6 mm in diameter and 18 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_bpin38
   extra_tools: []
   prompt: |
     创建叶片轴：直径 6 mm、长 38 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pivot: a cylinder 6 mm in diameter and 38 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ir_qpin24
   extra_tools: []
   prompt: |
     创建叶片销：直径 6 mm、长 24 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the blade pin: a cylinder 6 mm in diameter and 24 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   base: ir_base
   center_pin: ir_center
@@ -94,6 +121,16 @@ assembly:
     - 叶片分层：blade_1 z∈[20,26]；blade_2 z∈[26,32]；blade_3 z∈[20,26]；blade_4 z∈[26,32]；blade_5 z∈[32,38]；bpin_k 从 z=0 伸到所在叶片层顶面，qpin_k 从 z=14 伸到所在叶片层顶面。
     - 叶片从轴孔出发朝圆心一侧（顺时针方向）伸出，各叶片尖端在三个位姿下离中心约 41、22、11 mm。
     - 驱动环转角这 1 个自由度保持自由（整机活动度 1），不要固定。各件互不穿模，装好后保存。
+  prompt_en: |
+    Assemble a five-blade mechanical iris: rotating the drive ring actuates five "drive pin—link—blade" four-bars at once, and the blade tips close toward or open away from the center. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - base is fixed, z∈[0,8]: center hole (0,0) of diameter 10; five blade pivot holes on a circle of radius 60, the k-th in direction 72·(k−1)° (k=1 on +X), diameter 6.
+    - center_pin is fixed in the center hole (z∈[0,14]); the center hole of actuator (drive ring) fits on center_pin and rotates (z∈[8,14]);
+      actuator has five 6 mm holes on a circle of radius 45, the k-th in local direction 72·(k−1)°.
+    - Set k (k=1..5): bpin_k is fixed in the k-th blade pivot hole, and the origin hole of blade_k fits on bpin_k and rotates; apin_k is fixed in the k-th hole of actuator (z∈[8,20]),
+      and the origin hole of conn_k fits on apin_k and rotates (z∈[14,20]); qpin_k is fixed in the X=25 hole of blade_k, and the other hole of conn_k fits on qpin_k.
+    - Blade layers: blade_1 z∈[20,26]; blade_2 z∈[26,32]; blade_3 z∈[20,26]; blade_4 z∈[26,32]; blade_5 z∈[32,38]; bpin_k extends from z=0 to the top face of its blade layer, and qpin_k from z=14 to the top face of its blade layer.
+    - Each blade extends from its pivot hole toward the center (clockwise), and in the three poses the blade tips are about 41, 22 and 11 mm from the center.
+    - Keep the 1 degree of freedom of the drive-ring rotation free (mobility 1 for the whole iris); do not fix it. No parts may interfere. Save when assembled.
 motion:
   mode: poses
   frame: base

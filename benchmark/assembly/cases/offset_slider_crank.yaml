@@ -8,29 +8,45 @@ parts:
   prompt: |
     创建机架板：在 front_plane 上画矩形，X 从 -30 到 110 mm，Y 从 -30 到 40 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the frame plate: on front_plane draw a rectangle with X from -30 to 110 mm and Y from -30 to 40 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm. Do not shell.
 - id: os_shaft
   extra_tools: []
   prompt: |
     创建曲柄轴：直径 10 mm、长 24 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crank shaft: a cylinder 10 mm in diameter and 24 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: os_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 16 mm，两端半圆的圆心分别在原点和 (15,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=15 处直径 6 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 16 mm wide, with the end-arc centers at the origin and at (15,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=15 diameter 6 mm.
 - id: os_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: os_rod
   extra_tools: []
   prompt: |
     创建连杆：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (60,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=60 处直径 6 mm。
+  prompt_en: |
+    Create the link: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (60,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=60 diameter 6 mm.
 - id: os_slider
   extra_tools: []
   prompt: |
     创建滑块：在 front_plane 上画矩形，X 从 -12 到 12 mm，Y 从 -8 到 8 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the slider: on front_plane draw a rectangle with X from -12 to 12 mm and Y from -8 to 8 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 gold_roles:
   frame: os_frame
   shaft: os_shaft
@@ -49,6 +65,15 @@ assembly:
     - slider 只能沿 frame 的 X 方向移动，导路偏置：slider 孔心始终在 y=+10 的直线上，位于曲柄轴 +X 侧。
     - 曲柄 15、连杆 60、偏距 10，曲柄转一圈滑块行程约 30.46 mm。
     对 shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble an offset slider-crank mechanism. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], crank bearing hole at the origin.
+    - shaft passes through the bearing hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on shaft (z∈[8,14]).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of rod fits on crank_pin and rotates (z∈[14,20]).
+    - wrist_pin is fixed in the hole at the other end of rod (z∈[14,26]); the hole of slider fits on wrist_pin and rotates (z∈[20,26]).
+    - slider can only move along the X direction of frame with an offset guide: the hole center of slider always stays on the line y=+10, on the +X side of the crank shaft.
+    - Crank 15, connecting rod 60, offset 10; for one crank revolution the slider stroke is about 30.46 mm.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: shaft
   sweep_deg: 360

@@ -8,48 +8,71 @@ parts:
   prompt: |
     创建机芯夹板：在 front_plane 上画矩形，X 从 -40 到 60 mm，Y 从 -40 到 40 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 4 mm，(30,0) 直径 4 mm。不要抽壳。
+  prompt_en: |
+    Create the movement plate: on front_plane draw a rectangle with X from -40 to 60 mm and Y from -40 to 40 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 4 mm, (30,0) diameter 4 mm. Do not shell.
 - id: ck_minute_arbor
   extra_tools: []
   prompt: |
     创建分轮轴：直径 4 mm、长 50 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the minute arbor: a cylinder 4 mm in diameter and 50 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ck_wheel_arbor
   extra_tools: []
   prompt: |
     创建跨轮轴：直径 4 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the minute wheel arbor: a cylinder 4 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ck_cannon_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 1.5 mm，齿数 10，压力角 30°，齿宽 6 mm，轴孔直径 4 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 1.5 mm, 10 teeth, pressure angle 30°, face width 6 mm, bore diameter 4 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: ck_minute_wheel
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 1.5 mm，齿数 30，压力角 30°，齿宽 6 mm，轴孔直径 4 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 1.5 mm, 30 teeth, pressure angle 30°, face width 6 mm, bore diameter 4 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: ck_minute_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 1.5 mm，齿数 8，压力角 30°，齿宽 6 mm，轴孔直径 4 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 1.5 mm, 8 teeth, pressure angle 30°, face width 6 mm, bore diameter 4 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: ck_hour_wheel
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 1.5 mm，齿数 32，压力角 30°，齿宽 6 mm，轴孔直径 8 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 1.5 mm, 32 teeth, pressure angle 30°, face width 6 mm, bore diameter 8 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: ck_hour_tube
   extra_tools: []
   prompt: |
     创建时轮管：外径 8 mm、厚 16 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 4 mm。
+  prompt_en: |
+    Create the hour tube: a disk with outer diameter 8 mm and thickness 16 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 4 mm.
 - id: ck_minute_hand
   extra_tools: []
   prompt: |
     创建分针：在 front_plane 上画两端圆头的长条，宽 8 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 2 mm。
     在 X 轴上开贯穿孔：X=0 处直径 4 mm。
+  prompt_en: |
+    Create the minute hand: on front_plane draw a bar with rounded ends, 8 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 2 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 4 mm.
 - id: ck_hour_hand
   extra_tools: []
   prompt: |
     创建时针：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (35,0)，向 +Z 拉伸 2 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm。
+  prompt_en: |
+    Create the hour hand: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (35,0), and extrude it 2 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm.
 gold_roles:
   frame: ck_frame
   minute_arbor: ck_minute_arbor
@@ -73,6 +96,17 @@ assembly:
       （z∈[28,30]，孔 8 mm）都固定在 hour_tube 上。minute_pinion 与 hour_wheel 外啮合（中心距 30）。
     - 传动比：minute_wheel 是分轮转速的 1/3、反向；hour_wheel 是分轮的 1/12、同向。各齿轮互不穿模，啮合齿相位要对上。
     对 minute_arbor 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a clock motion work (the hour hand turns 1 revolution for every 12 revolutions of the minute hand). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], minute arbor hole at (0,0), minute-wheel arbor hole at (30,0); both holes have diameter 4 mm.
+    - minute_arbor passes through the (0,0) hole and rotates about Z (z∈[-10,40]); the 10-tooth cannon_pinion (z∈[8,14]) and minute_hand (z∈[34,36])
+      are both fixed on minute_arbor.
+    - wheel_arbor passes through the (30,0) hole and rotates about Z (z∈[-6,20]); the 30-tooth minute_wheel (z∈[8,14]) and the 8-tooth minute_pinion (z∈[14,20])
+      are both fixed on wheel_arbor. cannon_pinion meshes externally with minute_wheel (module 1.5, center distance 30).
+    - hour_tube fits on minute_arbor and rotates about Z (z∈[14,30]); the 32-tooth hour_wheel (z∈[14,20], bore 8 mm) and hour_hand
+      (z∈[28,30], hole 8 mm) are both fixed on hour_tube. minute_pinion meshes externally with hour_wheel (center distance 30).
+    - Ratios: minute_wheel turns at 1/3 of the minute-arbor speed, in the opposite direction; hour_wheel turns at 1/12 of it, in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on minute_arbor (one full turn), confirm there is no interference, then save.
 motion:
   driver: minute_arbor
   sweep_deg: 360

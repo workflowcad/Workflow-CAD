@@ -8,42 +8,63 @@ parts:
   prompt: |
     创建底板：在 front_plane 上画矩形，X 从 -60 到 60 mm，Y 从 -40 到 40 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(-36,0) 直径 10 mm，(36,0) 直径 10 mm，(0,24) 直径 10 mm，(0,-24) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the bottom plate: on front_plane draw a rectangle with X from -60 to 60 mm and Y from -40 to 40 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (-36,0) diameter 10 mm, (36,0) diameter 10 mm, (0,24) diameter 10 mm, (0,-24) diameter 10 mm. Do not shell.
 - id: gl_motor_shaft
   extra_tools: []
   prompt: |
     创建电机轴：直径 10 mm、长 30 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the motor shaft: a cylinder 10 mm in diameter and 30 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gl_handwheel
   extra_tools: []
   prompt: |
     创建手轮：外径 50 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(16,0) 直径 6 mm。
+  prompt_en: |
+    Create the handwheel: a disk with outer diameter 50 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (16,0) diameter 6 mm.
 - id: gl_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: gl_screw
   extra_tools: []
   prompt: |
     创建丝杠：直径 10 mm、长 110 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the lead screw: a cylinder 10 mm in diameter and 110 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gl_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 24，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 24 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: gl_platform
   extra_tools: []
   prompt: |
     创建升降平台：在 front_plane 上画矩形，X 从 -50 到 50 mm，Y 从 -14 到 14 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(-36,0) 直径 10 mm，(36,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the lift platform: on front_plane draw a rectangle with X from -50 to 50 mm and Y from -14 to 14 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (-36,0) diameter 10 mm, (36,0) diameter 10 mm. Do not shell.
 - id: gl_post
   extra_tools: []
   prompt: |
     创建立柱：直径 10 mm、长 120 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the column: a cylinder 10 mm in diameter and 120 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: gl_top
   extra_tools: []
   prompt: |
     创建顶板：在 front_plane 上画矩形，X 从 -50 到 50 mm，Y 从 -30 到 30 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(-36,0) 直径 12 mm，(36,0) 直径 12 mm，(0,24) 直径 10 mm，(0,-24) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the top plate: on front_plane draw a rectangle with X from -50 to 50 mm and Y from -30 to 30 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (-36,0) diameter 12 mm, (36,0) diameter 12 mm, (0,24) diameter 10 mm, (0,-24) diameter 10 mm. Do not shell.
 gold_roles:
   frame: gl_frame
   motor_shaft: gl_motor_shaft
@@ -69,6 +90,17 @@ assembly:
       初始 platform 在 z∈[50,58]。
     - 电机转 1 圈，丝杠转半圈，平台移动 3 mm。各齿轮互不穿模，啮合齿相位要对上。
     对 motor_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a gear-driven lead-screw lift table: the motor pinion drives the left and right screws together; the left screw raises and lowers the platform through a screw pair, and the right screw also serves as a guide. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Motor shaft hole (0,0), screw holes (-36,0) and (36,0), column holes (0,24) and (0,-24), all of diameter 10.
+    - motor_shaft passes through the (0,0) hole and rotates about Z (z∈[-14,16]); the 12-tooth pinion (z∈[8,16]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it.
+    - screw_l and screw_r pass through the (-36,0) and (36,0) holes respectively and rotate about Z (z∈[0,110]); the 24-tooth gear_l and gear_r are fixed on the corresponding screws (z∈[8,16]),
+      and both mesh externally with pinion (module 2, center distance 36).
+    - post_a and post_b are fixed in the two column holes (z∈[0,120]); the (0,24) hole of top is fixed on post_a (z∈[112,120]), and post_b passes through the (0,-24) hole of top.
+    - The (-36,0) hole of platform forms a screw pair with screw_l (lead 6 mm); its (36,0) hole fits on screw_r and can only slide along Z (it may also rotate relative to screw_r).
+      Initially platform is at z∈[50,58].
+    - For 1 motor revolution the screws turn half a revolution and the platform moves 3 mm. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: motor_shaft
   sweep_deg: 360

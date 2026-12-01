@@ -15,35 +15,53 @@ parts:
     prompt: |
       创建机座板：在 front_plane 上画矩形，X、Y 都从 -40 到 40 mm，向 +Z 拉伸 6 mm，
       在原点开直径 4.4 mm 贯穿孔（输入轴轴承）。
+    prompt_en: |
+      Create the base plate: on front_plane draw a rectangle with X and Y both from -40 to 40 mm, extrude it 6 mm toward +Z,
+      and cut a through hole of diameter 4.4 mm at the origin (input-shaft bearing).
   - id: drill_ring48
     extra_tools: [internal_gear]
     prompt: |
       创建渐开线内齿圈：模数 1.2 mm，齿数 48，压力角 30°，齿宽 10 mm，外径 70 mm，轴线沿 Z。优先 internal_gear。
+    prompt_en: |
+      Create an involute internal ring gear: module 1.2 mm, 48 teeth, pressure angle 30°, face width 10 mm, outer diameter 70 mm, axis along Z. Prefer internal_gear.
   - id: drill_ring45
     extra_tools: [internal_gear]
     prompt: |
       创建渐开线内齿圈：模数 1.2 mm，齿数 45，压力角 30°，齿宽 10 mm，外径 66 mm，轴线沿 Z。优先 internal_gear。
+    prompt_en: |
+      Create an involute internal ring gear: module 1.2 mm, 45 teeth, pressure angle 30°, face width 10 mm, outer diameter 66 mm, axis along Z. Prefer internal_gear.
   - id: drill_sun12
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.2 mm，齿数 12，压力角 30°，齿宽 10 mm，轴孔直径 4 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.2 mm, 12 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
   - id: drill_planet18
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.2 mm，齿数 18，压力角 30°，齿宽 10 mm，轴孔直径 4 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.2 mm, 18 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
   - id: drill_gear15
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.2 mm，齿数 15，压力角 30°，齿宽 10 mm，轴孔直径 4 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.2 mm, 15 teeth, pressure angle 30°, face width 10 mm, bore diameter 4 mm, axis along Z. Prefer spur_gear.
   - id: drill_carrier
     extra_tools: []
     prompt: |
       创建行星架：外径 48 mm、厚 4 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸。
       开 2 个直径 4 mm 贯穿孔：圆心 (0,0) 与 (18,0)。
+    prompt_en: |
+      Create the planet carrier: a disk with outer diameter 48 mm and thickness 4 mm, axis along Z, extruded from Z=0 toward +Z.
+      Cut 2 through holes of diameter 4 mm centered at (0,0) and (18,0).
   - id: drill_shaft
     extra_tools: []
     prompt: |
       创建轴：直径 4 mm，长 22 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create a shaft: diameter 4 mm, length 22 mm, axis along Z, extruded from Z=0 toward +Z.
 
 gold_roles:
   housing: drill_housing
@@ -71,6 +89,18 @@ assembly:
     - 总传动比 20：input_shaft 转 20 圈 output_shaft 同向转 1 圈；第一级行星架转速为输入的 1/5。
     - 注意每个行星轮的啮合相位，各齿轮互不穿模。
     对 input_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble the two-stage planetary gearbox of a power drill. Do not treat the insertion coordinates as the final poses. All axes are along Z and coaxial with the bearing hole of housing.
+    - housing is fixed; ring1 (48 teeth) and ring2 (45 teeth) are fixed to housing: ring1 lies against the front of housing (z∈[6,16]), ring2 is at z∈[20,30].
+    - input_shaft passes through the bearing hole of housing and rotates about Z (z∈[-6,16]); sun1 (12 teeth) is fixed on input_shaft (z∈[6,16]).
+    - carrier1 rotates about the main axis (z∈[16,20]); planet1 (18 teeth) rotates about the hole of carrier1 that is offset by 18 mm (z∈[6,16]),
+      meshing externally with sun1 and internally with ring1 at the same time.
+    - sun2 (15 teeth) is fixed on carrier1 (z∈[20,30]). carrier2 rotates about the main axis (z∈[30,34]);
+      planet2 (15 teeth) rotates about the offset hole of carrier2 (z∈[20,30]), meshing externally with sun2 and internally with ring2 at the same time.
+    - output_shaft is fixed on carrier2 (z∈[30,52]).
+    - Overall ratio 20: when input_shaft turns 20 revolutions, output_shaft turns 1 revolution in the same direction; the first-stage carrier turns at 1/5 of the input speed.
+    - Mind the mesh phase of every planet; gears must not interfere.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
 
 motion:
   driver: input_shaft

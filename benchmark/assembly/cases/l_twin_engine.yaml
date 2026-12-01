@@ -8,56 +8,85 @@ parts:
   prompt: |
     创建机体板：在 front_plane 上画矩形，X 从 -80 到 110 mm，Y 从 -40 到 110 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(-48,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the frame plate: on front_plane draw a rectangle with X from -80 to 110 mm and Y from -40 to 110 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (-48,0) diameter 10 mm. Do not shell.
 - id: lt_shaft
   extra_tools: []
   prompt: |
     创建曲轴：直径 10 mm、长 28 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crankshaft: a cylinder 10 mm in diameter and 28 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: lt_flywheel
   extra_tools: []
   prompt: |
     创建飞轮：外径 60 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。
+  prompt_en: |
+    Create the flywheel: a disk with outer diameter 60 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm.
 - id: lt_crank_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 16，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 16 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: lt_cam_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 32，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 32 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: lt_cam_shaft
   extra_tools: []
   prompt: |
     创建凸轮轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the camshaft: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: lt_cam
   extra_tools: []
   prompt: |
     创建凸轮：在 front_plane 上画两端圆头的长条，宽 24 mm，两端半圆的圆心分别在原点和 (8,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm。
+  prompt_en: |
+    Create the cam: on front_plane draw a bar with rounded ends, 24 mm wide, with the end-arc centers at the origin and at (8,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm.
 - id: lt_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 20 mm，两端半圆的圆心分别在原点和 (15,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=15 处直径 8 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 20 mm wide, with the end-arc centers at the origin and at (15,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=15 diameter 8 mm.
 - id: lt_crank_pin
   extra_tools: []
   prompt: |
     创建曲柄销：直径 8 mm、长 18 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crank pin: a cylinder 8 mm in diameter and 18 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: lt_rod
   extra_tools: []
   prompt: |
     创建连杆：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (60,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=60 处直径 6 mm。
+  prompt_en: |
+    Create the link: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (60,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=60 diameter 6 mm.
 - id: lt_pin12
   extra_tools: []
   prompt: |
     创建活塞销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the wrist pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: lt_piston
   extra_tools: []
   prompt: |
     创建活塞：在 front_plane 上画矩形，X 从 -10 到 10 mm，Y 从 -12 到 12 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the piston: on front_plane draw a rectangle with X from -10 to 10 mm and Y from -12 to 12 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 gold_roles:
   frame: lt_frame
   shaft: lt_shaft
@@ -89,6 +118,20 @@ assembly:
       crank_gear 与 cam_gear 外啮合（模数 2，中心距 48），凸轮轴转速是曲轴的一半、反向。
     - 曲柄 15、连杆 60，每缸行程 30 mm，两缸相位差 90°。各齿轮互不穿模，啮合齿相位要对上。
     对 shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble an L-type (90°) twin-cylinder engine: the two cylinders share one crank pin, one cylinder horizontal and one vertical; the crankshaft drives the camshaft through 16/32 timing gears. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crankshaft hole (0,0) and camshaft hole (-48,0), both of diameter 10 mm.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-14,14]). Behind the plate: flywheel (z∈[-14,-8]) and the 16-tooth crank_gear (z∈[-8,0]) are fixed on shaft;
+      in front of the plate: the 10 mm hole of crank is fixed on shaft (z∈[8,14]). crank_pin is fixed in the 8 mm hole of crank (z∈[8,26]).
+    - The 8 mm holes of rod_h and rod_v both fit on crank_pin and rotate: rod_h at z∈[14,20], rod_v at z∈[20,26].
+    - Horizontal cylinder: wrist_h is fixed in the 6 mm hole of rod_h (z∈[14,26]), and the hole of piston_h fits on wrist_h and rotates (z∈[20,26]);
+      piston_h can only move along the X direction of frame, with its hole center always on the line y=0, on the +X side of the crankshaft.
+    - Vertical cylinder: wrist_v is fixed in the 6 mm hole of rod_v (z∈[14,26]), and the hole of piston_v fits on wrist_v and rotates (z∈[14,20]);
+      piston_v can only move along the Y direction of frame, with its hole center always on the line x=0, on the +Y side of the crankshaft.
+    - cam_shaft passes through the (-48,0) hole and rotates about Z (z∈[-8,14]); the 32-tooth cam_gear (z∈[-8,0]) and cam (z∈[8,14]) are fixed on cam_shaft.
+      crank_gear meshes externally with cam_gear (module 2, center distance 48); the camshaft turns at half the crankshaft speed, in the opposite direction.
+    - Crank 15, connecting rod 60, stroke 30 mm per cylinder, 90° phase difference between the two cylinders. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: shaft
   sweep_deg: 360

@@ -8,43 +8,67 @@ parts:
   prompt: |
     创建机架板：在 front_plane 上画矩形，X 从 -30 到 190 mm，Y 从 -30 到 40 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(60,0) 直径 6 mm，(160,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the frame plate: on front_plane draw a rectangle with X from -30 to 190 mm and Y from -30 to 40 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (60,0) diameter 6 mm, (160,0) diameter 6 mm. Do not shell.
 - id: wp_motor_shaft
   extra_tools: []
   prompt: |
     创建电机轴：直径 10 mm、长 24 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the motor shaft: a cylinder 10 mm in diameter and 24 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: wp_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 16 mm，两端半圆的圆心分别在原点和 (15,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=15 处直径 6 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 16 mm wide, with the end-arc centers at the origin and at (15,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=15 diameter 6 mm.
 - id: wp_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: wp_pivot_pin
   extra_tools: []
   prompt: |
     创建刮臂支销：直径 6 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the wiper arm pivot pin: a cylinder 6 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: wp_link1
   extra_tools: []
   prompt: |
     创建驱动连杆：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (50,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=50 处直径 6 mm。
+  prompt_en: |
+    Create the drive link: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (50,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=50 diameter 6 mm.
 - id: wp_arm1
   extra_tools: []
   prompt: |
     创建主刮臂：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (80,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=25 处直径 6 mm，X=40 处直径 6 mm。
+  prompt_en: |
+    Create the primary wiper arm: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (80,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=25 diameter 6 mm, at X=40 diameter 6 mm.
 - id: wp_arm2
   extra_tools: []
   prompt: |
     创建副刮臂：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (80,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=25 处直径 6 mm。
+  prompt_en: |
+    Create the secondary wiper arm: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (80,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=25 diameter 6 mm.
 - id: wp_link2
   extra_tools: []
   prompt: |
     创建联动杆：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (100,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=100 处直径 6 mm。
+  prompt_en: |
+    Create the connecting link: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (100,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=100 diameter 6 mm.
 gold_roles:
   frame: wp_frame
   motor_shaft: wp_motor_shaft
@@ -72,6 +96,18 @@ assembly:
       link2_pin_a 插在 arm1 的 X=25 孔里转动，link2_pin_b 插在 arm2 的 X=25 孔里转动，两刮臂组成平行四边形、始终平行同摆。
     - 曲柄整周转动时两刮臂各摆动约 44.2°。
     对 motor_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a dual-arm windshield wiper linkage. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Motor bearing hole (0,0), primary wiper-arm pivot hole (60,0), secondary wiper-arm pivot hole (160,0).
+    - motor_shaft passes through the (0,0) hole and rotates about Z (z∈[-10,14]); the 10 mm hole of crank is fixed on motor_shaft (z∈[8,14]).
+    - crank_pin is fixed in the 6 mm hole of crank (z∈[8,20]); one end of link1 rotates about crank_pin (z∈[14,20]);
+      link1_pin is fixed in the hole at the other end of link1 (z∈[14,26]).
+    - arm1_pin and arm2_pin are fixed in the (60,0) and (160,0) holes of frame respectively (z∈[0,26]); the origin holes of arm1 and arm2 fit on them respectively and rotate (z∈[20,26]).
+      The X=40 hole of arm1 fits on link1_pin: a crank-rocker with crank 15, coupler 50, rocker 40 and ground link 60, with the wiper arms on the +Y side.
+    - link2_pin_a and link2_pin_b are fixed in the two end holes of link2 respectively (z∈[20,32]), with link2 at z∈[26,32];
+      link2_pin_a rotates in the X=25 hole of arm1 and link2_pin_b in the X=25 hole of arm2, so the two wiper arms form a parallelogram and always swing in parallel.
+    - Over a full crank revolution each wiper arm swings by about 44.2°.
+    Run check_motion on motor_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: motor_shaft
   sweep_deg: 360

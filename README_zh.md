@@ -175,7 +175,7 @@ WORKFLOW_CAD_MODEL=<model-id>
 | 设置 | Text-to-part | Three-view-to-part | Assembly |
 |---|---|---|---|
 | 智能体 | 零件 workflow `L1_v2` + compact | 同左，图纸直接交给模型 | 零件：`L1_v2` + compact；装配：workflow v3 + compact + 加速优化 |
-| 题面语言 | 英文（`prompt_en`） | 中文中性题面（`prompt`）+ 图纸 | 中文 |
+| 题面语言 | 英文（`prompt_en`） | 中文中性题面（`prompt`）+ 图纸 | 中文（`prompt`） |
 | `reasoning_effort` | `medium` | `medium` | `medium` |
 | LLM 调用预算 | 每题 40 次 | 每题 40 次 | 每个零件 40 次，装配 100 次 |
 | 输出预算 | 每轮默认 32k（compact 核对请求 4k），截断时自动恢复 | 同左 | 装配每轮 16k |
@@ -259,6 +259,10 @@ venv\Scripts\python.exe -X utf8 -u eval\run_assembly_bench.py --model <model-id>
 其他条件：`--condition gold` 直接使用参考零件装配（需要 `benchmark/assembly/gold_parts`），单独考察装配规划；
 `--condition e2e` 在任一零件不合格时停止该测例。`--cases gearbox,engine,...` 选择测例（`bench` / `bench2`
 分别展开为 20 / 23 个扩展测例）。
+
+三个 track 的每道题都同时提供中英文题面：`run_assembly_bench.py` 加 `--lang en`、`run_part_bench.py` 加
+`--lang zh|en` 即可切换。默认值即论文协议；不同语言的结果不能直接比较，报告时请注明。装配题的英文题面维护在
+`eval/assembly/prompts_en.yaml`，`python -m eval.assembly.prompts_en check` 会检查每段译文是否完整保留了所有数值和标识符。
 
 ### 4.6 汇总
 

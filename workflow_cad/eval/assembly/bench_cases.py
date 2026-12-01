@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from eval.assembly.prompts_en import part_prompt_en, source as english_source
 from geomcheck.paths import ASSEMBLY_CASES, ASSEMBLY_PART_RUBRICS, ASSEMBLY_RUBRICS
 
 
@@ -1686,9 +1687,11 @@ def case_yaml(c: Case) -> str:
     head = [f"case_id: {c.case_id}", f"title: {c.title}", f"# {c.note}",
             "# 由 bench_cases.py 生成，改测例请改那里再运行 write。", ""]
     body = {
-        "parts": [{"id": pid, "extra_tools": part_tools(p), "prompt": part_prompt(p) + "\n"} for pid, p in c.parts.items()],
+        "parts": [{"id": pid, "extra_tools": part_tools(p), "prompt": part_prompt(p) + "\n",
+                   "prompt_en": part_prompt_en(p) + "\n"} for pid, p in c.parts.items()],
         "gold_roles": c.roles,
-        "assembly": {"prompt": c.prompt + "\n"},
+        # 英文题面：零件按模板生成，装配题面取自 prompts_en.yaml（改了中文请同步改英文，再运行 prompts_en check）
+        "assembly": {"prompt": c.prompt + "\n", "prompt_en": english_source()["assembly"][c.name]},
         "motion": c.motion,
     }
 
@@ -1712,10 +1715,10 @@ def rubric_yaml(c: Case) -> str:
 
 def write_all() -> None:
     for c in CASES.values():
-        (ASSEMBLY_CASES / f"{c.name}.yaml").write_text(case_yaml(c), encoding="utf-8")
-        (ASSEMBLY_RUBRICS / f"{c.case_id}.yaml").write_text(rubric_yaml(c), encoding="utf-8")
+        (ASSEMBLY_CASES / f"{c.name}.yaml").write_text(case_yaml(c), encoding="utf-8", newline="\n")
+        (ASSEMBLY_RUBRICS / f"{c.case_id}.yaml").write_text(rubric_yaml(c), encoding="utf-8", newline="\n")
         for pid, p in c.parts.items():
-            (ASSEMBLY_PART_RUBRICS / f"{pid}.yaml").write_text(part_rubric(pid, p), encoding="utf-8")
+            (ASSEMBLY_PART_RUBRICS / f"{pid}.yaml").write_text(part_rubric(pid, p), encoding="utf-8", newline="\n")
     print(f"写入 {len(CASES)} 个测例")
 
 

@@ -8,73 +8,108 @@ parts:
   prompt: |
     创建底座：在 front_plane 上画矩形，X 从 -100 到 100 mm，Y 从 -100 到 100 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(-48,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the base: on front_plane draw a rectangle with X from -100 to 100 mm and Y from -100 to 100 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (-48,0) diameter 10 mm. Do not shell.
 - id: or_arm_shaft
   extra_tools: []
   prompt: |
     创建主轴：直径 10 mm、长 30 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the main shaft: a cylinder 10 mm in diameter and 30 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: or_arm_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 36，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 36 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: or_motor_shaft
   extra_tools: []
   prompt: |
     创建电机轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the motor shaft: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: or_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: or_handwheel
   extra_tools: []
   prompt: |
     创建手轮：外径 40 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(12,0) 直径 6 mm。
+  prompt_en: |
+    Create the handwheel: a disk with outer diameter 40 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (12,0) diameter 6 mm.
 - id: or_sun
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 24，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 24 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: or_arm
   extra_tools: []
   prompt: |
     创建行星臂：在 front_plane 上画两端圆头的长条，宽 18 mm，两端半圆的圆心分别在原点和 (64,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=36 处直径 8 mm，X=64 处直径 8 mm。
+  prompt_en: |
+    Create the planet arm: on front_plane draw a bar with rounded ends, 18 mm wide, with the end-arc centers at the origin and at (64,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=36 diameter 8 mm, at X=64 diameter 8 mm.
 - id: or_idler_axle
   extra_tools: []
   prompt: |
     创建惰轮轴：直径 8 mm、长 14 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the idler axle: a cylinder 8 mm in diameter and 14 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: or_idler
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 8 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 8 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: or_earth_axle
   extra_tools: []
   prompt: |
     创建地球轴：直径 8 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the earth axle: a cylinder 8 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: or_earth_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 16，压力角 30°，齿宽 8 mm，轴孔直径 8 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 16 teeth, pressure angle 30°, face width 8 mm, bore diameter 8 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: or_earth
   extra_tools: []
   prompt: |
     创建地球：外径 30 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 8 mm。另开贯穿孔：(9,0) 直径 4 mm，(-9,0) 直径 4 mm。
+  prompt_en: |
+    Create the earth: a disk with outer diameter 30 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 8 mm. Also cut through holes: (9,0) diameter 4 mm, (-9,0) diameter 4 mm.
 - id: or_moon_arm
   extra_tools: []
   prompt: |
     创建月球臂：在 front_plane 上画两端圆头的长条，宽 10 mm，两端半圆的圆心分别在原点和 (30,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=30 处直径 6 mm。
+  prompt_en: |
+    Create the moon arm: on front_plane draw a bar with rounded ends, 10 mm wide, with the end-arc centers at the origin and at (30,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=30 diameter 6 mm.
 - id: or_moon_pin
   extra_tools: []
   prompt: |
     创建月球销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the moon pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: or_moon
   extra_tools: []
   prompt: |
     创建月球：外径 14 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 6 mm。
+  prompt_en: |
+    Create the moon: a disk with outer diameter 14 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 6 mm.
 gold_roles:
   frame: or_frame
   arm_shaft: or_arm_shaft
@@ -105,6 +140,18 @@ assembly:
     - moon_pin 固定在 moon_arm 的 6 mm 孔里（z∈[28,40]）；moon 的孔固定在 moon_pin 上（z∈[34,40]）。全部齿轮模数 2。
     - 电机转 3 圈行星臂反向转 1 圈；地球绝对转速是行星臂的 1/2、反向（与电机同向）。各齿轮互不穿模，啮合齿相位要对上。
     对 motor_shaft 做 check_motion（电机转 3 圈，行星臂正好转一周），确认无穿模后再保存。
+  prompt_en: |
+    Assemble an orrery (earth—moon): the sun gear is fixed and the motor drives the planet arm around it through gears; the idler on the arm transfers the relative rotation of the sun gear to the earth gear,
+    and the earth carries the moon arm with it. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Center hole (0,0) and motor shaft hole (-48,0), diameter 10. The 24-tooth sun is fixed on frame, coaxial with the center hole (z∈[8,16]).
+    - arm_shaft passes through the center hole (and the hole of sun) and rotates about Z (z∈[-8,22]); the 36-tooth arm_gear is fixed on it (z∈[-8,0]), and the origin hole of arm (three holes: 0, 36, 64) is fixed on it (z∈[16,22]).
+    - motor_shaft passes through the motor shaft hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it, and pinion meshes externally with arm_gear.
+    - idler_axle is fixed in the X=36 hole of arm (z∈[8,22]); the 12-tooth idler fits on idler_axle and rotates (z∈[8,16]), meshing externally with sun.
+    - earth_axle is inserted in the X=64 hole of arm and rotates about Z (z∈[8,34]); the 16-tooth earth_gear (z∈[8,16]) is fixed on it and meshes externally with idler;
+      the 8 mm hole of earth (z∈[22,28]) and the 8 mm hole of moon_arm (z∈[28,34]) are also fixed on earth_axle.
+    - moon_pin is fixed in the 6 mm hole of moon_arm (z∈[28,40]); the hole of moon is fixed on moon_pin (z∈[34,40]). All gears have module 2.
+    - For 3 motor revolutions the planet arm turns 1 revolution in the opposite direction; the absolute speed of the earth is 1/2 of the planet-arm speed, in the opposite direction (the same direction as the motor). Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on motor_shaft (3 motor revolutions, exactly one revolution of the planet arm), confirm there is no interference, then save.
 motion:
   driver: motor_shaft
   sweep_deg: 1080

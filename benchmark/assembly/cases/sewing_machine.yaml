@@ -15,56 +15,86 @@ parts:
       创建机体板：在 front_plane 上画矩形，X 从 -80 到 70 mm，Y 从 -40 到 140 mm，向 +Z 拉伸 8 mm。
       开三个贯穿孔：(0,0) 直径 10.4 mm（主轴承），(-45,0) 直径 10.4 mm（旋梭轴承），(36,-27) 直径 6.4 mm（摇杆销孔）。
       原点在主轴承孔轴线。不要抽壳。
+    prompt_en: |
+      Create the body plate: on front_plane draw a rectangle with X from -80 to 70 mm and Y from -40 to 140 mm, and extrude it 8 mm toward +Z.
+      Cut three through holes: (0,0) diameter 10.4 mm (main bearing), (-45,0) diameter 10.4 mm (hook bearing), (36,-27) diameter 6.4 mm (rocker pin hole).
+      The origin is on the axis of the main bearing hole. Do not shell.
   - id: sew_shaft
     extra_tools: []
     prompt: |
       创建轴：直径 10 mm，长 32 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create a shaft: diameter 10 mm, length 32 mm, axis along Z, extruded from Z=0 toward +Z.
   - id: sew_crank
     extra_tools: []
     prompt: |
       创建针杆曲柄：两端圆头长条，两孔中心距 18 mm，宽 16 mm，两端各一个直径 10 mm 贯穿孔，向 +Z 拉伸 6 mm。
       原点在其中一个孔中心。
+    prompt_en: |
+      Create the needle-bar crank: a bar with rounded ends, 18 mm between the two hole centers, 16 mm wide, with a through hole of diameter 10 mm at each end, extruded 6 mm toward +Z.
+      The origin is at the center of one hole.
   - id: sew_pin
     extra_tools: []
     prompt: |
       创建销轴：直径 10 mm，长 20 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create a pin: diameter 10 mm, length 20 mm, axis along Z, extruded from Z=0 toward +Z.
   - id: sew_rod
     extra_tools: []
     prompt: |
       创建针杆连杆：两端圆头长条，两孔中心距 65 mm，宽 14 mm，两端直径 10 mm 贯穿孔，向 +Z 拉伸 6 mm。原点在一个孔中心。
+    prompt_en: |
+      Create the needle-bar connecting rod: a bar with rounded ends, 65 mm between the two hole centers, 14 mm wide, through holes of diameter 10 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
   - id: sew_needle_bar
     extra_tools: []
     prompt: |
       创建针杆滑块：外径 20 mm、长 30 mm 的圆柱，轴线沿 Z，中心贯穿孔直径 10 mm，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create the needle-bar slider: a cylinder with outer diameter 20 mm and length 30 mm, axis along Z, central through hole of diameter 10 mm, extruded from Z=0 toward +Z.
   - id: sew_main_gear
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 40，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 40 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: sew_hook_gear
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 20，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 20 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: sew_hook
     extra_tools: []
     prompt: |
       创建旋梭盘：外径 40 mm、厚 8 mm 的圆盘，中心孔直径 10 mm，轴线沿 Z。
+    prompt_en: |
+      Create the rotary hook disk: a disk with outer diameter 40 mm and thickness 8 mm, central hole diameter 10 mm, axis along Z.
   - id: sew_feed_crank
     extra_tools: []
     prompt: |
       创建送布曲柄：两端圆头长条，两孔中心距 12 mm，宽 14 mm，向 +Z 拉伸 6 mm。
       原点孔直径 10 mm（套主轴），另一端孔直径 6 mm，两孔都贯穿。
+    prompt_en: |
+      Create the feed crank: a bar with rounded ends, 12 mm between the two hole centers, 14 mm wide, extruded 6 mm toward +Z.
+      The origin hole has diameter 10 mm (fits the main shaft), the hole at the other end has diameter 6 mm; both holes go through.
   - id: sew_coupler
     extra_tools: []
     prompt: |
       创建送布连杆：两端圆头长条，两孔中心距 50 mm，宽 10 mm，两端直径 6 mm 贯穿孔，向 +Z 拉伸 6 mm。原点在一个孔中心。
+    prompt_en: |
+      Create the feed coupler: a bar with rounded ends, 50 mm between the two hole centers, 10 mm wide, through holes of diameter 6 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
   - id: sew_rocker
     extra_tools: []
     prompt: |
       创建送布摇杆：两端圆头长条，两孔中心距 36 mm，宽 10 mm，两端直径 6 mm 贯穿孔，向 +Z 拉伸 6 mm。原点在一个孔中心。
+    prompt_en: |
+      Create the feed rocker: a bar with rounded ends, 36 mm between the two hole centers, 10 mm wide, through holes of diameter 6 mm at both ends, extruded 6 mm toward +Z. The origin is at the center of one hole.
   - id: sew_rocker_pin
     extra_tools: []
     prompt: |
       创建摇杆销：直径 6 mm，长 38 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create the rocker pin: diameter 6 mm, length 38 mm, axis along Z, extruded from Z=0 toward +Z.
 
 gold_roles:
   frame: sew_frame
@@ -99,6 +129,21 @@ assembly:
       板后 main_gear 与 hook_gear [-12,-4]、feed_crank [-18,-12]、feed_coupler [-24,-18]、feed_rocker [-30,-24]、hook [-20,-12]；
       main_shaft [-18,14]（不能伸进 feed_coupler 那层，否则连杆扫过主轴）、hook_shaft [-20,12]。
     对 main_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble the main drive of a sewing machine. Do not treat the insertion coordinates as the final poses.
+    - frame is fixed. The main bearing hole is at the origin; the needle-bar slider should reciprocate along +Y of frame.
+    - main_shaft passes through the main bearing hole and rotates about Z; the big end of crank and the 10 mm holes of main_gear and feed_crank all turn 1:1 with main_shaft.
+    - crank_pin is fixed in the small end of crank; one end of needle_rod rotates about crank_pin and the other end about needle_pin;
+      needle_pin is fixed in the center hole of needle_bar; needle_bar can only move along the Y direction of frame. For one crank revolution the needle-bar stroke is 36 mm.
+    - hook_shaft passes through the hook bearing hole at (-45,0) and rotates about Z; hook_gear and hook turn 1:1 with hook_shaft.
+      The 40-tooth main_gear meshes externally with the 20-tooth hook_gear (center distance 45 mm), so the hook turns at double speed in the opposite direction.
+    - rocker_pin is fixed in the rocker pin hole at (36,-27); one end of feed_rocker rotates about rocker_pin;
+      one end of feed_coupler rotates about the 6 mm hole of feed_crank and the other end about the hole at the other end of feed_rocker, forming a crank-rocker four-bar.
+    - The needle-bar mechanism is in front of the plate (+Z), and the gears, hook and feed four-bar are behind the plate (−Z); the layers must not interfere. frame occupies z∈[0,8]; axial positions of the parts:
+      in front of the plate crank [8,14], needle_rod [14,20], needle_bar [20,50];
+      behind the plate main_gear and hook_gear [-12,-4], feed_crank [-18,-12], feed_coupler [-24,-18], feed_rocker [-30,-24], hook [-20,-12];
+      main_shaft [-18,14] (it must not reach into the feed_coupler layer, otherwise the coupler sweeps across the main shaft), hook_shaft [-20,12].
+    Run check_motion on main_shaft (one full turn), confirm there is no interference, then save.
 
 motion:
   driver: main_shaft

@@ -8,27 +8,41 @@ parts:
   prompt: |
     创建底板：在 front_plane 上画矩形，X 从 -30 到 70 mm，Y 从 -30 到 30 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(40,0) 直径 8 mm。不要抽壳。
+  prompt_en: |
+    Create the bottom plate: on front_plane draw a rectangle with X from -30 to 70 mm and Y from -30 to 30 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (40,0) diameter 8 mm. Do not shell.
 - id: ls_screw
   extra_tools: []
   prompt: |
     创建丝杠：直径 10 mm、长 128 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the lead screw: a cylinder 10 mm in diameter and 128 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ls_handwheel
   extra_tools: []
   prompt: |
     创建手轮：外径 50 mm、厚 8 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。
+  prompt_en: |
+    Create the handwheel: a disk with outer diameter 50 mm and thickness 8 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm.
 - id: ls_guide_rod
   extra_tools: []
   prompt: |
     创建导杆：直径 8 mm、长 120 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the guide rod: a cylinder 8 mm in diameter and 120 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: ls_carriage
   extra_tools: []
   prompt: |
     创建滑台：在 front_plane 上画矩形，X 从 -15 到 55 mm，Y 从 -15 到 15 mm，向 +Z 拉伸 10 mm。
     开贯穿孔：(0,0) 直径 20 mm，(40,0) 直径 8 mm。不要抽壳。
+  prompt_en: |
+    Create the carriage: on front_plane draw a rectangle with X from -15 to 55 mm and Y from -15 to 15 mm, and extrude it 10 mm toward +Z.
+    Cut through holes: (0,0) diameter 20 mm, (40,0) diameter 8 mm. Do not shell.
 - id: ls_nut
   extra_tools: []
   prompt: |
     创建螺母：外径 20 mm、厚 10 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。
+  prompt_en: |
+    Create the nut: a disk with outer diameter 20 mm and thickness 10 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm.
 gold_roles:
   frame: ls_frame
   screw: ls_screw
@@ -45,6 +59,14 @@ assembly:
     - carriage 的 8 mm 孔套在 guide_rod 上，只能沿 Z 滑动（初始 z∈[50,60]）；nut 固定在 carriage 的 20 mm 孔里（z∈[50,60]），
       nut 与 screw 组成螺旋副，导程 2 mm：丝杠转一圈滑台沿 Z 移动 2 mm。
     对 screw 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a vertical lead-screw stage. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], screw hole (0,0) of diameter 10, guide-rod hole (40,0) of diameter 8.
+    - screw passes through the (0,0) hole and rotates about Z (z∈[-16,112]); handwheel is fixed at the lower end of screw (z∈[-16,-8]).
+    - guide_rod is fixed in the (40,0) hole (z∈[0,120]).
+    - The 8 mm hole of carriage fits on guide_rod and can only slide along Z (initially z∈[50,60]); nut is fixed in the 20 mm hole of carriage (z∈[50,60]),
+      and nut forms a screw pair with screw, lead 2 mm: for one screw revolution the carriage moves 2 mm along Z.
+    Run check_motion on screw (one full turn), confirm there is no interference, then save.
 motion:
   driver: screw
   sweep_deg: 360

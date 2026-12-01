@@ -2183,9 +2183,10 @@ def write_all() -> None:
     for c in CASES2.values():
         for path, text in ((ASSEMBLY_CASES / f"{c.name}.yaml", case_yaml(c)),
                            (ASSEMBLY_RUBRICS / f"{c.case_id}.yaml", rubric_yaml(c))):
-            path.write_text(text.replace("由 bench_cases.py 生成", "由 bench_cases2.py 生成"), encoding="utf-8")
+            path.write_text(text.replace("由 bench_cases.py 生成", "由 bench_cases2.py 生成"), encoding="utf-8",
+                            newline="\n")
         for pid, p in c.parts.items():
-            (ASSEMBLY_PART_RUBRICS / f"{pid}.yaml").write_text(part_rubric(pid, p), encoding="utf-8")
+            (ASSEMBLY_PART_RUBRICS / f"{pid}.yaml").write_text(part_rubric(pid, p), encoding="utf-8", newline="\n")
     table = {c.case_id: bench2_check.analytic_anchors(c) for c in CASES2.values()}
     ANALYTIC_ANCHORS.write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"写入 {len(CASES2)} 个测例")

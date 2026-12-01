@@ -14,25 +14,38 @@ parts:
     extra_tools: []
     prompt: |
       创建伞中棒：直径 10 mm、长 400 mm 的圆棒，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create the umbrella shaft: a round rod of diameter 10 mm and length 400 mm, axis along Z, extruded from Z=0 toward +Z.
   - id: umb_hub
     extra_tools: []
     prompt: |
       创建上巢：长方体 X 从 -26 到 26、Y 从 -8 到 8、Z 从 -10 到 10 mm（在 front_plane 上画矩形后两侧对称拉伸 20 mm）。
       沿 Z 开直径 10 mm 贯穿中心孔；沿 Y 在 (X=18, Z=0) 和 (X=-18, Z=0) 各开一个直径 4 mm 贯穿铰孔。
+    prompt_en: |
+      Create the top notch: a box with X from -26 to 26, Y from -8 to 8 and Z from -10 to 10 mm (draw the rectangle on front_plane, then extrude 20 mm symmetrically to both sides).
+      Cut a central through hole of diameter 10 mm along Z; cut a through hinge hole of diameter 4 mm along Y at each of (X=18, Z=0) and (X=-18, Z=0).
   - id: umb_runner
     extra_tools: []
     prompt: |
       创建下巢：长方体 X 从 -23 到 23、Y 从 -12 到 12、Z 从 -8 到 8 mm（两侧对称拉伸 16 mm）。
       沿 Z 开直径 10.4 mm 贯穿中心孔（在中棒上滑动）；沿 Y 在 (X=15, Z=0) 和 (X=-15, Z=0) 各开一个直径 4 mm 贯穿铰孔。
+    prompt_en: |
+      Create the runner: a box with X from -23 to 23, Y from -12 to 12 and Z from -8 to 8 mm (extruded 16 mm symmetrically to both sides).
+      Cut a central through hole of diameter 10.4 mm along Z (slides on the shaft); cut a through hinge hole of diameter 4 mm along Y at each of (X=15, Z=0) and (X=-15, Z=0).
   - id: umb_rib
     extra_tools: []
     prompt: |
       创建伞骨：在 front_plane 上画两端圆头的长条，X 从 0 到 300 mm（两端半圆圆心分别在 X=0 和 X=300），宽 8 mm，
       向 +Z 拉伸 4 mm。在 (0,0) 和 (120,0) 各开一个直径 4 mm 贯穿孔。原点在 (0,0) 孔中心（上巢铰孔）。
+    prompt_en: |
+      Create a rib: on front_plane draw a bar with rounded ends, X from 0 to 300 mm (end-arc centers at X=0 and X=300), 8 mm wide,
+      and extrude it 4 mm toward +Z. Cut a through hole of diameter 4 mm at each of (0,0) and (120,0). The origin is at the center of the (0,0) hole (top-notch hinge hole).
   - id: umb_stretcher
     extra_tools: []
     prompt: |
       创建撑杆：两端圆头长条，两孔中心距 160 mm，宽 8 mm，两端直径 4 mm 贯穿孔，向 +Z 拉伸 4 mm。原点在一个孔中心。
+    prompt_en: |
+      Create a stretcher: a bar with rounded ends, 160 mm between the two hole centers, 8 mm wide, through holes of diameter 4 mm at both ends, extruded 4 mm toward +Z. The origin is at the center of one hole.
 
 gold_roles:
   shaft: umb_shaft
@@ -52,6 +65,14 @@ assembly:
     - rib_a、rib_b 的 (0,0) 孔分别铰接在 hub 两侧铰孔上，贴在 hub 的 ±Y 侧面，伞骨朝外（远离中棒）。
     - stretcher_a、stretcher_b 一端铰接在 runner 两侧铰孔上（贴 runner 的 ±Y 侧面），另一端铰接在同侧伞骨的 (120,0) 孔上。
     - 整机只有一个自由度：runner 上下滑动带动伞骨张合。不要限制 runner 位置。各件互不穿模。装好后保存。
+  prompt_en: |
+    Assemble a folding umbrella frame (two symmetric ribs). Do not treat the insertion coordinates as the final poses.
+    - shaft is fixed, axis along Z, lower end at Z=0.
+    - hub fits on shaft and is fixed to it; the axes of the two hinge holes of hub are at z=340 (the front_plane of hub is 340 mm from the lower end of shaft).
+    - runner fits on shaft and can only slide along shaft (it cannot rotate about shaft; this is constrained by the two stretchers).
+    - The (0,0) holes of rib_a and rib_b are hinged on the two side hinge holes of hub respectively, lying against the ±Y side faces of hub, with the ribs pointing outward (away from the shaft).
+    - One end of stretcher_a and stretcher_b is hinged on the two side hinge holes of runner (lying against the ±Y side faces of runner), and the other end on the (120,0) hole of the rib on the same side.
+    - The whole frame has only one degree of freedom: sliding runner up and down opens and closes the ribs. Do not constrain the position of runner. No parts may interfere. Save when assembled.
 
 motion:
   mode: poses

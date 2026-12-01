@@ -8,33 +8,51 @@ parts:
   prompt: |
     创建立板：在 front_plane 上画矩形，X 从 -40 到 170 mm，Y 从 -30 到 330 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the upright plate: on front_plane draw a rectangle with X from -40 to 170 mm and Y from -30 to 330 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 - id: sl_arm
   extra_tools: []
   prompt: |
     创建剪叉臂：在 front_plane 上画两端圆头的长条，宽 12 mm，两端半圆的圆心分别在原点和 (120,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 6 mm，X=60 处直径 6 mm，X=120 处直径 6 mm。
+  prompt_en: |
+    Create the scissor arm: on front_plane draw a bar with rounded ends, 12 mm wide, with the end-arc centers at the origin and at (120,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 6 mm, at X=60 diameter 6 mm, at X=120 diameter 6 mm.
 - id: sl_pin12
   extra_tools: []
   prompt: |
     创建铰销：直径 6 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 6 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sl_pin18
   extra_tools: []
   prompt: |
     创建滑块销：直径 6 mm、长 18 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the slider pin: a cylinder 6 mm in diameter and 18 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sl_pin20
   extra_tools: []
   prompt: |
     创建底铰销：直径 6 mm、长 20 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the bottom hinge pin: a cylinder 6 mm in diameter and 20 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: sl_block
   extra_tools: []
   prompt: |
     创建滑块：在 front_plane 上画矩形，X 从 -10 到 10 mm，Y 从 -8 到 8 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the slider: on front_plane draw a rectangle with X from -10 to 10 mm and Y from -8 to 8 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 - id: sl_platform
   extra_tools: []
   prompt: |
     创建平台：在 front_plane 上画矩形，X 从 -20 到 140 mm，Y 从 -8 到 8 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 6 mm。不要抽壳。
+  prompt_en: |
+    Create the platform: on front_plane draw a rectangle with X from -20 to 140 mm and Y from -8 to 8 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 6 mm. Do not shell.
 gold_roles:
   frame: sl_frame
   base_pin: sl_pin20
@@ -70,6 +88,18 @@ assembly:
     - 顶部：top_pin 固定在 b3 的末孔（z∈[20,32]），platform 的孔套在上面转动（z∈[26,32]，长边沿 X 向右伸出）；
       tb_pin 固定在 a3 的末孔（z∈[14,26]），tblock 的孔套在上面转动（z∈[20,26]），tblock 只能沿 platform 的长边方向滑动、孔心在 platform 长边中线上。
     - 升降这 1 个自由度保持自由（整机活动度 1），不要固定 slider 位置。各件互不穿模，装好后保存。
+  prompt_en: |
+    Assemble a three-stage scissor lift: the bottom slider moves horizontally, the three stages of scissor arms open and close together, and the platform rises and falls while staying level. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame (a vertical upright plate in the XY plane) is fixed, z∈[0,8], bottom hinge hole (0,0) of diameter 6. Every scissor arm is a three-hole strip (hole spacing 60, length 120) with hole diameter 6.
+    - base_pin is fixed in the bottom hinge hole (z∈[0,20]). The origin hole of a1 fits on base_pin and rotates (z∈[14,20]).
+    - For each stage k=1,2,3: a_k is at z∈[14,20] and b_k at z∈[20,26]; the middle pin c_k is fixed in the middle hole of a_k (z∈[14,26]), and the middle hole of b_k fits on c_k, so the two arms cross as an X.
+      a_k runs from lower left to upper right, b_k from lower right to upper left; the left hinge points are all at x=0, and the right hinge points lie on one vertical line.
+    - slider_pin is fixed in the origin hole of b1 (z∈[8,26]); the hole of slider fits on slider_pin and rotates (z∈[8,14]); slider can only move along the X direction of frame, with its hole center always at y=0.
+    - Between stages: jl1 and jl2 are fixed in the end holes of b1 and b2 respectively (left side, z∈[14,26]), and the origin holes of a2 and a3 fit on them in turn;
+      jr1 and jr2 are fixed in the end holes of a1 and a2 respectively (right side, z∈[14,26]), and the origin holes of b2 and b3 fit on them in turn.
+    - Top: top_pin is fixed in the end hole of b3 (z∈[20,32]), and the hole of platform fits on it and rotates (z∈[26,32], with the long side extending to the right along X);
+      tb_pin is fixed in the end hole of a3 (z∈[14,26]), and the hole of tblock fits on it and rotates (z∈[20,26]); tblock can only slide along the long side of platform, with its hole center on the center line of the long side of platform.
+    - Keep the 1 lifting degree of freedom free (mobility 1 for the whole lift); do not fix the slider position. No parts may interfere. Save when assembled.
 motion:
   mode: poses
   frame: frame

@@ -8,42 +8,65 @@ parts:
   prompt: |
     创建机架板：在 front_plane 上画矩形，X 从 -60 到 330 mm，Y 从 -50 到 240 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(190,100) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the frame plate: on front_plane draw a rectangle with X from -60 to 330 mm and Y from -50 to 240 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (190,100) diameter 10 mm. Do not shell.
 - id: et_shaft
   extra_tools: []
   prompt: |
     创建曲柄轴：直径 10 mm、长 28 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the crank shaft: a cylinder 10 mm in diameter and 28 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: et_flywheel
   extra_tools: []
   prompt: |
     创建飞轮：外径 120 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(40,0) 直径 14 mm，(-40,0) 直径 14 mm，(0,40) 直径 14 mm，(0,-40) 直径 14 mm。
+  prompt_en: |
+    Create the flywheel: a disk with outer diameter 120 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (40,0) diameter 14 mm, (-40,0) diameter 14 mm, (0,40) diameter 14 mm, (0,-40) diameter 14 mm.
 - id: et_crank
   extra_tools: []
   prompt: |
     创建曲柄：在 front_plane 上画两端圆头的长条，宽 20 mm，两端半圆的圆心分别在原点和 (25,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 10 mm，X=25 处直径 8 mm。
+  prompt_en: |
+    Create the crank: on front_plane draw a bar with rounded ends, 20 mm wide, with the end-arc centers at the origin and at (25,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 10 mm, at X=25 diameter 8 mm.
 - id: et_pin8
   extra_tools: []
   prompt: |
     创建铰销：直径 8 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the hinge pin: a cylinder 8 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: et_pedal
   extra_tools: []
   prompt: |
     创建踏板连杆：在 front_plane 上画两端圆头的长条，宽 16 mm，两端半圆的圆心分别在原点和 (200,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=120 处直径 8 mm，X=200 处直径 8 mm。
+  prompt_en: |
+    Create the pedal link: on front_plane draw a bar with rounded ends, 16 mm wide, with the end-arc centers at the origin and at (200,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=120 diameter 8 mm, at X=200 diameter 8 mm.
 - id: et_rocker
   extra_tools: []
   prompt: |
     创建摆杆扶手：在 front_plane 上画两端圆头的长条，宽 14 mm，两端半圆的圆心分别在原点和 (220,0)，向 +Z 拉伸 6 mm。
     在 X 轴上开贯穿孔：X=0 处直径 8 mm，X=100 处直径 10 mm。
+  prompt_en: |
+    Create the swing arm with handlebar: on front_plane draw a bar with rounded ends, 14 mm wide, with the end-arc centers at the origin and at (220,0), and extrude it 6 mm toward +Z.
+    Cut through holes on the X axis: at X=0 diameter 8 mm, at X=100 diameter 10 mm.
 - id: et_pivot
   extra_tools: []
   prompt: |
     创建摆杆轴：直径 10 mm、长 52 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the lever pivot: a cylinder 10 mm in diameter and 52 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: et_foot
   extra_tools: []
   prompt: |
     创建脚踏板：在 front_plane 上画矩形，X 从 -35 到 35 mm，Y 从 -8 到 8 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(0,0) 直径 8 mm。不要抽壳。
+  prompt_en: |
+    Create the foot pedal: on front_plane draw a rectangle with X from -35 to 35 mm and Y from -8 to 8 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (0,0) diameter 8 mm. Do not shell.
 gold_roles:
   frame: et_frame
   shaft: et_shaft
@@ -78,6 +101,20 @@ assembly:
     - 两侧 rocker 的 8 mm 孔都在 pivot 下方。曲柄 25、踏板连杆 200、摆杆下段 100。
       曲柄一整圈：扶手摆角约 29.1°，脚踏板中心 X 向行程约 50.0 mm、Y 向约 20.2 mm，两侧交替。
     对 shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble an elliptical trainer (the left and right pedal mechanisms share the crank shaft with cranks 180° apart; the foot pedals follow elliptical paths and the handlebars swing back and forth). Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Crank shaft hole at (0,0), lever pivot hole at (190,100), both of diameter 10.
+    - shaft passes through the (0,0) hole and rotates about Z (z∈[-14,14]); the center hole of flywheel is fixed on shaft (z∈[-8,-2]).
+      pivot is fixed in the lever pivot hole and protrudes on both sides (z∈[-26,26]).
+    - Front side (in front of the plate): the 10 mm hole of crank_f is fixed on shaft (z∈[8,14]); cpin_f is fixed in the 8 mm hole of crank_f (z∈[8,20]);
+      the origin hole of pedal_f fits on cpin_f and rotates (z∈[14,20]); dpin_f is fixed in the X=200 hole of pedal_f (z∈[14,26]);
+      the 10 mm hole of rocker_f fits on pivot and rotates, and its 8 mm origin hole fits on dpin_f (z∈[20,26]), with the handlebar segment pointing up;
+      fpin_f is fixed in the X=120 hole of pedal_f (z∈[8,20]), and the hole of foot_f is fixed on fpin_f (z∈[8,14]), with its long side along pedal_f.
+    - Rear side (behind the plate): the same set, mirrored in z: crank_b z∈[-14,-8], pointing 180° away from crank_f; cpin_b z∈[-20,-8]; pedal_b z∈[-20,-14];
+      dpin_b z∈[-26,-14]; rocker_b z∈[-26,-20]; fpin_b z∈[-20,-8]; foot_b z∈[-14,-8].
+    - On both sides the 8 mm hole of rocker is below pivot. Crank 25, pedal link 200, lower lever segment 100.
+      Over one full crank revolution: handlebar swing about 29.1°, foot-pedal center travel about 50.0 mm in X and about 20.2 mm in Y, alternating between the two sides.
+    Run check_motion on shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: shaft
   sweep_deg: 360

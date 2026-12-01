@@ -8,28 +8,41 @@ parts:
   prompt: |
     创建底座板：在 front_plane 上画矩形，X 从 -70 到 70 mm，Y 从 -70 到 70 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(36,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the base plate: on front_plane draw a rectangle with X from -70 to 70 mm and Y from -70 to 70 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (36,0) diameter 10 mm. Do not shell.
 - id: tt_spindle
   extra_tools: []
   prompt: |
     创建中心立轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the center spindle: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tt_pinion_shaft
   extra_tools: []
   prompt: |
     创建小齿轮轴：直径 10 mm、长 26 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the pinion shaft: a cylinder 10 mm in diameter and 26 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: tt_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: tt_ring
   extra_tools:
   - internal_gear
   prompt: |
     创建渐开线内齿圈，模数 2 mm，齿数 48，压力角 30°，齿宽 8 mm，外径 110 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 internal_gear。
+  prompt_en: |
+    Create an involute internal ring gear: module 2 mm, 48 teeth, pressure angle 30°, face width 8 mm, outer diameter 110 mm, axis along Z, extruded from Z=0 toward +Z. Prefer internal_gear.
 - id: tt_table
   extra_tools: []
   prompt: |
     创建转台盘：外径 110 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。
+  prompt_en: |
+    Create the turntable disk: a disk with outer diameter 110 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm.
 gold_roles:
   frame: tt_frame
   spindle: tt_spindle
@@ -45,6 +58,13 @@ assembly:
     - table 的中心孔套在 spindle 上绕 Z 转动（z∈[16,22]）；48 齿内齿圈 ring 固定在 table 下面（z∈[8,16]），与 table 同轴。
     - pinion 与 ring 内啮合（模数 2，中心距 36），转台转速为小齿轮的 1/4、同向。各齿轮互不穿模，啮合齿相位要对上。
     对 pinion_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a turntable driven by an internal ring gear. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8], holes at (0,0) and (36,0), both of diameter 10 mm. spindle is fixed in the (0,0) hole (z∈[0,22]).
+    - pinion_shaft passes through the (36,0) hole and rotates about Z (z∈[-10,16]); the 12-tooth pinion is fixed on it (z∈[8,16]).
+    - The center hole of table fits on spindle and rotates about Z (z∈[16,22]); the 48-tooth internal ring gear ring is fixed under table (z∈[8,16]), coaxial with table.
+    - pinion meshes internally with ring (module 2, center distance 36); the turntable turns at 1/4 of the pinion speed, in the same direction. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on pinion_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: pinion_shaft
   sweep_deg: 360

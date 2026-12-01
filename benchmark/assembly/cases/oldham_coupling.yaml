@@ -8,45 +8,67 @@ parts:
   prompt: |
     创建底板：在 front_plane 上画矩形，X 从 -80 到 60 mm，Y 从 -80 到 50 mm，向 +Z 拉伸 8 mm。
     开贯穿孔：(0,0) 直径 10 mm，(0,-48) 直径 10 mm，(-50,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the bottom plate: on front_plane draw a rectangle with X from -80 to 60 mm and Y from -80 to 50 mm, and extrude it 8 mm toward +Z.
+    Cut through holes: (0,0) diameter 10 mm, (0,-48) diameter 10 mm, (-50,0) diameter 10 mm. Do not shell.
 - id: od_shaft
   extra_tools: []
   prompt: |
     创建轴：直径 10 mm、长 22 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the shaft: a cylinder 10 mm in diameter and 22 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: od_gear
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 36，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 36 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: od_pinion
   extra_tools:
   - spur_gear
   prompt: |
     创建渐开线直齿轮，模数 2 mm，齿数 12，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。优先 spur_gear。
+  prompt_en: |
+    Create an involute spur gear: module 2 mm, 12 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z, extruded from Z=0 toward +Z. Prefer spur_gear.
 - id: od_handwheel
   extra_tools: []
   prompt: |
     创建手轮：外径 44 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(14,0) 直径 6 mm。
+  prompt_en: |
+    Create the handwheel: a disk with outer diameter 44 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (14,0) diameter 6 mm.
 - id: od_hub
   extra_tools: []
   prompt: |
     创建半联轴器：外径 50 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。另开贯穿孔：(16,0) 直径 6 mm，(-16,0) 直径 6 mm。
+  prompt_en: |
+    Create the coupling hub: a disk with outer diameter 50 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 10 mm. Also cut through holes: (16,0) diameter 6 mm, (-16,0) diameter 6 mm.
 - id: od_middle
   extra_tools: []
   prompt: |
     创建十字滑块：外径 40 mm、厚 6 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 12 mm。另开贯穿孔：(0,14) 直径 4 mm，(0,-14) 直径 4 mm，(14,0) 直径 4 mm，(-14,0) 直径 4 mm。
+  prompt_en: |
+    Create the cross slider: a disk with outer diameter 40 mm and thickness 6 mm, axis along Z, extruded from Z=0 toward +Z, with a central through hole of diameter 12 mm. Also cut through holes: (0,14) diameter 4 mm, (0,-14) diameter 4 mm, (14,0) diameter 4 mm, (-14,0) diameter 4 mm.
 - id: od_out_shaft
   extra_tools: []
   prompt: |
     创建输出轴：直径 10 mm、长 12 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the output shaft: a cylinder 10 mm in diameter and 12 mm long, axis along Z, extruded from Z=0 toward +Z.
 - id: od_bracket
   extra_tools: []
   prompt: |
     创建轴承架：在 front_plane 上画矩形，X 从 -60 到 24 mm，Y 从 -12 到 12 mm，向 +Z 拉伸 6 mm。
     开贯穿孔：(-50,0) 直径 10 mm，(12,0) 直径 10 mm。不要抽壳。
+  prompt_en: |
+    Create the bearing bracket: on front_plane draw a rectangle with X from -60 to 24 mm and Y from -12 to 12 mm, and extrude it 6 mm toward +Z.
+    Cut through holes: (-50,0) diameter 10 mm, (12,0) diameter 10 mm. Do not shell.
 - id: od_standoff
   extra_tools: []
   prompt: |
     创建支柱：直径 10 mm、长 32 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+  prompt_en: |
+    Create the standoff: a cylinder 10 mm in diameter and 32 mm long, axis along Z, extruded from Z=0 toward +Z.
 gold_roles:
   frame: od_frame
   input_shaft: od_shaft
@@ -73,6 +95,18 @@ assembly:
       两者转角相同）；同时只能相对 hub_out 沿 hub_out 局部 Y 方向滑动（middle 中心始终在 hub_out 局部 Y 轴上）。
     - 两轴转角始终相等；输入轴转一圈，middle 中心在 X、Y 方向各走 12 mm。各齿轮互不穿模，啮合齿相位要对上。
     对 input_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble an Oldham coupling: the input and output shafts are parallel but offset by 12 mm, the middle disk slides in two perpendicular directions, and the two shafts turn at equal speed in the same direction. Do not treat the insertion coordinates as the final poses. All rotation axes are along Z; z∈[a,b] below is the Z range a part occupies once assembled.
+    - frame is fixed, z∈[0,8]. Input shaft hole (0,0), motor shaft hole (0,-48), standoff hole (-50,0), all of diameter 10.
+    - input_shaft passes through the (0,0) hole and rotates about Z (z∈[-8,14]); the 36-tooth input_gear is fixed on it (z∈[-8,0]), and the center hole of hub_in is fixed on it (z∈[8,14]).
+    - motor_shaft passes through the (0,-48) hole and rotates about Z (z∈[-14,8]); the 12-tooth pinion (z∈[-8,0]) and the center hole of handwheel (z∈[-14,-8]) are fixed on it,
+      and pinion meshes externally with input_gear (module 2, center distance 48).
+    - standoff is fixed in the (-50,0) hole (z∈[0,32]); the (-50,0) hole of bracket is fixed on standoff (z∈[26,32]), with its long side along the X direction of frame.
+    - out_shaft passes through the (12,0) hole of bracket and rotates about Z (z∈[20,32]); the center hole of hub_out is fixed on out_shaft (z∈[20,26]).
+    - middle (z∈[14,20]): lies against the top face of hub_in and can only slide relative to hub_in along the local X direction of hub_in (the center of middle always stays on the local X axis of hub_in,
+      and both have the same rotation angle); at the same time it can only slide relative to hub_out along the local Y direction of hub_out (the center of middle always stays on the local Y axis of hub_out).
+    - The two shafts always have equal rotation angles; for one input revolution the center of middle travels 12 mm in both X and Y. Gears must not interfere, and meshing teeth must be phased correctly.
+    Run check_motion on input_shaft (one full turn), confirm there is no interference, then save.
 motion:
   driver: input_shaft
   sweep_deg: 360

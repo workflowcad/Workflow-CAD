@@ -186,7 +186,7 @@ setting fixed.
 | Setting | Text-to-part | Three-view-to-part | Assembly |
 |---|---|---|---|
 | Agent | part workflow `L1_v2` + compact context | same, drawing sent to the model | parts: `L1_v2` + compact; assembly: workflow v3 + compact context + speed optimizations |
-| Prompt language | English (`prompt_en`) | Chinese neutral sentence (`prompt`) + drawing | Chinese |
+| Prompt language | English (`prompt_en`) | Chinese neutral sentence (`prompt`) + drawing | Chinese (`prompt`) |
 | `reasoning_effort` | `medium` | `medium` | `medium` |
 | LLM call budget | 40 per task | 40 per task | 40 per part, 100 for the assembly |
 | Output budget | 32k per turn (4k for the compact verifier), recovered on truncation | same | 16k per assembly turn |
@@ -277,6 +277,12 @@ excluded from the summary; rerun them with `--resume`.
 Other conditions: `--condition gold` assembles the reference parts (needs `benchmark/assembly/gold_parts`)
 to isolate assembly planning; `--condition e2e` stops a case as soon as one part fails.
 `--cases gearbox,engine,...` selects cases (`bench` / `bench2` expand to the 20 / 23 extension cases).
+
+Every task of all three tracks also has an English (or Chinese) translation of its prompts: `--lang en` on
+`run_assembly_bench.py` and `--lang zh|en` on `run_part_bench.py` switch the prompt language. The defaults are
+the paper's protocol; results in different languages are not directly comparable, so report the language. The
+English assembly prompts are maintained in `eval/assembly/prompts_en.yaml`, and
+`python -m eval.assembly.prompts_en check` verifies that every translation keeps all numbers and identifiers.
 
 ### 4.6 Report
 

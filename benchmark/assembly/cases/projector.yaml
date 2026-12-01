@@ -12,35 +12,54 @@ parts:
       创建机体板：在 front_plane 上画矩形，X 从 -60 到 90 mm，Y 从 -120 到 40 mm，向 +Z 拉伸 8 mm。
       开四个直径 10.4 mm 贯穿轴承孔：(0,0) 主动轴，(31.5,0) 惰轮轴，(63,0) 快门轴，(0,-60) 输片轴。
       原点在主动轴孔轴线。不要抽壳。
+    prompt_en: |
+      Create the body plate: on front_plane draw a rectangle with X from -60 to 90 mm and Y from -120 to 40 mm, and extrude it 8 mm toward +Z.
+      Cut four through bearing holes of diameter 10.4 mm: (0,0) drive shaft, (31.5,0) idler shaft, (63,0) shutter shaft, (0,-60) sprocket shaft.
+      The origin is on the axis of the drive-shaft hole. Do not shell.
   - id: proj_shaft
     extra_tools: []
     prompt: |
       创建轴：直径 10 mm，长 50 mm，轴线沿 Z，从 Z=0 向 +Z 拉伸。
+    prompt_en: |
+      Create a shaft: diameter 10 mm, length 50 mm, axis along Z, extruded from Z=0 toward +Z.
   - id: proj_gear24
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 24，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 24 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: proj_idler18
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 18，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 18 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: proj_pinion16
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 16，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 16 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: proj_gear64
     extra_tools: [spur_gear]
     prompt: |
       创建渐开线直齿轮，模数 1.5 mm，齿数 64，压力角 30°，齿宽 8 mm，轴孔直径 10 mm，轴线沿 Z。优先 spur_gear。
+    prompt_en: |
+      Create an involute spur gear: module 1.5 mm, 64 teeth, pressure angle 30°, face width 8 mm, bore diameter 10 mm, axis along Z. Prefer spur_gear.
   - id: proj_shutter
     extra_tools: []
     prompt: |
       创建快门盘：外径 50 mm、厚 3 mm 的圆盘，轴线沿 Z，中心孔直径 10 mm；
       在 (15,0) 与 (-15,0) 各开一个直径 12 mm 的贯穿透光窗。
+    prompt_en: |
+      Create the shutter disk: a disk with outer diameter 50 mm and thickness 3 mm, axis along Z, central hole diameter 10 mm;
+      cut a through light window of diameter 12 mm at each of (15,0) and (-15,0).
   - id: proj_sprocket
     extra_tools: []
     prompt: |
       创建输片鼓：外径 30 mm、长 16 mm 的圆柱，轴线沿 Z，中心贯穿孔直径 10 mm。
+    prompt_en: |
+      Create the film sprocket drum: a cylinder with outer diameter 30 mm and length 16 mm, axis along Z, central through hole of diameter 10 mm.
 
 gold_roles:
   frame: proj_frame
@@ -67,6 +86,16 @@ assembly:
     - shutter 快门盘装在 shutter_shaft 最外端；sprocket 输片鼓装在 sprocket_shaft 板后一端。
     - 每个齿轮、快门盘、输片鼓都与各自的轴 1:1 同转。各件互不穿模。
     对 drive_shaft 做 check_motion（一整圈），确认无穿模后再保存。
+  prompt_en: |
+    Assemble a film projector drive. Do not treat the insertion coordinates as the final poses.
+    - frame is fixed. The four shafts pass through the four bearing holes of frame and each rotates about Z: drive_shaft (0,0), idler_shaft (31.5,0),
+      shutter_shaft (63,0), sprocket_shaft (0,-60).
+    - First layer (in front of the plate, one axial layer): drive_gear on drive_shaft, idler_gear on idler_shaft, shutter_gear on shutter_shaft;
+      the 24-tooth drive_gear meshes externally with the 18-tooth idler_gear, which in turn meshes externally with the 24-tooth shutter_gear, so the shutter turns 1:1 with the drive shaft in the same direction.
+    - Second layer (outside the first layer): drive_pinion (16 teeth) on drive_shaft meshes externally with the 64-tooth sprocket_gear on sprocket_shaft, reducing the sprocket shaft 4:1 in the opposite direction.
+    - The shutter disk shutter sits at the outermost end of shutter_shaft; the sprocket drum sprocket sits at the end of sprocket_shaft behind the plate.
+    - Every gear, the shutter disk and the sprocket drum turn 1:1 with their shafts. No parts may interfere.
+    Run check_motion on drive_shaft (one full turn), confirm there is no interference, then save.
 
 motion:
   driver: drive_shaft
