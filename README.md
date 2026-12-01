@@ -1,5 +1,9 @@
 # Workflow-CAD & Workflow-CAD-Bench
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
+**Paper:** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [Dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
 [中文说明](README_zh.md)
 
 **Workflow-CAD** is a closed-loop agentic CAD modeling system that drives native **SolidWorks**. Its action
@@ -390,11 +394,13 @@ SOLIDWORKS is commercial software and must be licensed separately; Xarial.XCad (
 
 ## Citation
 
+If you use Workflow-CAD or Workflow-CAD-Bench, please cite:
+
 ```bibtex
-@inproceedings{workflowcad2026,
-  title     = {Workflow-CAD: Engineer-Level Workflows for Agentic CAD Modeling},
-  author    = {TBD},
-  booktitle = {TBD},
-  year      = {2026}
+@article{fan2026workflowcad,
+  title={Mining and Simulating Engineer Workflows for Agentic CAD Modeling},
+  author={Fan, Sunqi and Yin, Runqi and Chen, Lingshan and Liu, Zhiguang and Rao, Yongming and Xu, Qunce and Hu, Shi-Min},
+  journal={arXiv preprint arXiv:2611.38444},
+  year={2026}
 }
 ```

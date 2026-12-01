@@ -1,5 +1,9 @@
 # Workflow-CAD 与 Workflow-CAD-Bench
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
+**论文：** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [数据集](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
 [English](README.md)
 
 **Workflow-CAD** 是一个闭环的智能体 CAD 建模系统，直接驱动原生 **SolidWorks**。它的动作空间不是原子 API
@@ -359,11 +363,13 @@ SOLIDWORKS 是商业软件，需另行获得授权；Xarial.XCad（MIT）在构�
 
 ## 引用
 
+如果使用了 Workflow-CAD 或 Workflow-CAD-Bench，请引用：
+
 ```bibtex
-@inproceedings{workflowcad2026,
-  title     = {Workflow-CAD: Engineer-Level Workflows for Agentic CAD Modeling},
-  author    = {TBD},
-  booktitle = {TBD},
-  year      = {2026}
+@article{fan2026workflowcad,
+  title={Mining and Simulating Engineer Workflows for Agentic CAD Modeling},
+  author={Fan, Sunqi and Yin, Runqi and Chen, Lingshan and Liu, Zhiguang and Rao, Yongming and Xu, Qunce and Hu, Shi-Min},
+  journal={arXiv preprint arXiv:2611.38444},
+  year={2026}
 }
 ```
