@@ -1,10 +1,40 @@
 # Workflow-CAD & Workflow-CAD-Bench
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+[![SolidWorks Add-in](https://img.shields.io/badge/SolidWorks%20Add--in-v1.0.0%20Download-2ea44f?logo=github)](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) [![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-**Paper:** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [Dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+**Paper:** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [Project Page](https://workflowcad.github.io) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [Dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-[中文说明](README_zh.md) · [WeChat group](#community)
+[中文说明](README_zh.md) · [**SolidWorks Add-in (Download)**](#solidworks-add-in-v100) · [WeChat group](#community)
+
+> **NEW (2026-12-16) — Workflow-CAD SolidWorks Add-in v1.0.0 is now available!**  
+> Want to try Workflow-CAD directly inside SolidWorks **without installing Python, Visual Studio, or any developer setup**? Download the one-click installer below ([**`SwAiAssistant-Setup-1.0.0.exe`**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0)) and connect your own OpenAI-compatible LLM API.
+
+---
+
+## SolidWorks Add-in (v1.0.0)
+
+Use Workflow-CAD right inside the **SolidWorks Task Pane**: describe parts or moving mechanisms in natural language, edit existing features turn by turn with automatic undo/version backup, import SolidWorks sketches / DXF drawings / hand-sketch photos, and verify assemblies inside native SolidWorks.
+
+<p align="center">
+  <img src="assets/addin_preview.png" alt="Workflow-CAD SolidWorks Add-in inside SolidWorks 2025" width="90%">
+</p>
+
+### Download
+
+| Package | Size | Recommended for | Link |
+| --- | --- | --- | --- |
+| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **Most users** — one-click wizard, per-user by default (no admin required) | [**Download (`addin-v1.0.0`)**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+| **`SwAiAssistant-1.0.0.zip`** | 90.1 MB | Portable / manual install (`install.ps1`) or enterprise batch deployment | [**Download (`addin-v1.0.0`)**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+
+- **Requirements:** Windows 10/11 x64 · SolidWorks 2025 (Chinese UI verified; other versions pending) · Edge WebView2 (auto-installed by Setup if missing) · An OpenAI-compatible LLM API with **tool / function calling** (≥ 64k context recommended; image input optional for visual self-check and sketch recognition).
+- **Quick Start (3 steps):**
+  1. Run `SwAiAssistant-Setup-1.0.0.exe` and finish the wizard (if Windows SmartScreen warns about an unsigned binary, verify the SHA-256 on the [release page](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) and click **More info → Run anyway**).
+  2. Restart SolidWorks and open **AI Modeling Assistant (AI 建模助手)** in the right Task Pane.
+  3. On the welcome screen, select a provider (12 presets + custom OpenAI-compatible URL), enter your API key and model name, and click **Test & save**.
+- **Safety & Uninstall:** Never closes or overwrites your own documents; API keys are DPAPI-encrypted locally in `%LOCALAPPDATA%\SwAiAssistant`; uninstall anytime from Windows **Settings → Apps**.
+- **Full Documentation:** [User Guide (English)](addin/UserGuide_en.md) · [用户手册（中文）](addin/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md) · Non-commercial use only ([PolyForm Noncommercial License 1.0.0](LICENSE)).
+
+---
 
 **Workflow-CAD** is a closed-loop agentic CAD modeling system that drives native **SolidWorks**. Its action
 space is not atomic API calls but *engineer-level workflows* mined from large collections of feature trees and
@@ -25,6 +55,7 @@ benchmark protocol used in the paper.
 
 ```
 Workflow-CAD/
+├── addin/                      SolidWorks Add-in user guides (English & Chinese); installers in GitHub Releases
 ├── build_service.bat / run_service.bat   build / start the SolidWorks HTTP service
 ├── sw_service/                 C# SolidWorks service (.NET Framework 4.7.2, Xarial.XCad + COM), port 5100
 ├── workflow_cad/               Python side

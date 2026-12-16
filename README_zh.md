@@ -1,10 +1,40 @@
 # Workflow-CAD 与 Workflow-CAD-Bench
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+[![SolidWorks 插件](https://img.shields.io/badge/SolidWorks%20插件-v1.0.0%20一键下载-2ea44f?logo=github)](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) [![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-**论文：** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [数据集](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+**论文：** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [项目主页](https://workflowcad.github.io) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [数据集](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
 
-[English](README.md) · [微信交流群](#交流群)
+[English](README.md) · [**SolidWorks 插件下载（v1.0.0）**](#solidworks-插件v100) · [微信交流群](#交流群)
+
+> **最新动态（2026-12-16）—— Workflow-CAD SolidWorks 插件 v1.0.0 正式发布！**  
+> 想在 SolidWorks 中直接体验自然语言建模与机构装配，**无需安装 Python、Visual Studio 或配置开发环境**？下载下方一键安装包（[**`SwAiAssistant-Setup-1.0.0.exe`**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0)），连接自己的 OpenAI 兼容大模型 API 即可开箱即用。
+
+---
+
+## SolidWorks 插件（v1.0.0）
+
+直接在 **SolidWorks 右侧任务窗格** 使用 Workflow-CAD：支持自然语言参数化建模、多轮对话连续修改与自动备份撤销、SolidWorks 草图 / DXF / 面板画板 / 手绘照片建模，以及常见机构的一句话装配与运动检查。
+
+<p align="center">
+  <img src="assets/addin_preview.png" alt="Workflow-CAD SolidWorks 插件界面" width="90%">
+</p>
+
+### 下载安装包
+
+| 文件 | 大小 | 适用场景 | 下载链接 |
+| --- | --- | --- | --- |
+| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **推荐**：一键向导安装，默认按当前用户安装（无需管理员权限） | [**前往下载（`addin-v1.0.0`）**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+| **`SwAiAssistant-1.0.0.zip`** | 90.1 MB | 免安装向导（含 `install.ps1`）或企业批量部署 | [**前往下载（`addin-v1.0.0`）**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+
+- **环境要求**：Windows 10/11 x64 · SolidWorks 2025（中文版已完整验证，其他版本待验证）· Edge WebView2 运行时（缺失时安装程序自动静默安装）· 任意 OpenAI 兼容大模型 API（**需支持工具调用**，建议上下文 ≥ 64k，支持图片输入可开启截图自查与识图建模）。
+- **3 步快速上手**：
+  1. 双击运行 `SwAiAssistant-Setup-1.0.0.exe` 一路下一步完成安装（安装包暂未做商业代码签名，若 Windows SmartScreen 弹出提示，核对 [发布页](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) SHA-256 后点击 **“更多信息” → “仍要运行”**）。
+  2. 重启 SolidWorks，在右侧任务窗格打开 **「AI 建模助手」**。
+  3. 首次打开按引导选择服务（内置 12 个常用服务预设及自定义接口）、填入 API Key 与模型名，点击 **「测试并保存」** 即可开始建模。
+- **安全与卸载**：绝不关闭或覆盖用户打开的文档；API Key 通过 Windows DPAPI 加密存在本机 `%LOCALAPPDATA%\SwAiAssistant`；可在 Windows **「设置 → 应用」** 一键卸载。
+- **完整文档**：[用户手册（中文）](addin/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md) · [User Guide (English)](addin/UserGuide_en.md) · 仅限非商业用途（[PolyForm Noncommercial License 1.0.0](LICENSE)）。
+
+---
 
 **Workflow-CAD** 是一个闭环的智能体 CAD 建模系统，直接驱动原生 **SolidWorks**。它的动作空间不是原子 API
 调用，而是从大量特征树和装配关系中挖掘出来的**工程师级 workflow**。每个 workflow 都会解析语义几何引用，把统一的
@@ -23,6 +53,7 @@
 
 ```
 Workflow-CAD/
+├── addin/                      SolidWorks 插件中英文用户手册（安装包发布在 GitHub Releases）
 ├── build_service.bat / run_service.bat   构建 / 启动 SolidWorks HTTP 服务
 ├── sw_service/                 C# SolidWorks 服务（.NET Framework 4.7.2，Xarial.XCad + COM），端口 5100
 ├── workflow_cad/               Python 端
