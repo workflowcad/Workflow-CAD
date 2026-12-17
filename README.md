@@ -23,12 +23,12 @@ Use Workflow-CAD right inside the **SolidWorks Task Pane**: describe parts or mo
 
 | Package | Size | Recommended for | Link |
 | --- | --- | --- | --- |
-| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **Most users** — one-click wizard, per-user by default (no admin required) | [**Download (`addin-v1.0.0`)**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **Most users** — one-click wizard (requires admin rights to register the 64-bit SolidWorks add-in in `HKLM64`) | [**Download (`addin-v1.0.0`)**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
 | **`SwAiAssistant-1.0.0.zip`** | 90.1 MB | Portable / manual install (`install.ps1`) or enterprise batch deployment | [**Download (`addin-v1.0.0`)**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
 
 - **Requirements:** Windows 10/11 x64 · SolidWorks 2025 (Chinese UI verified; other versions pending) · Edge WebView2 (auto-installed by Setup if missing) · An OpenAI-compatible LLM API with **tool / function calling** (≥ 64k context recommended; image input optional for visual self-check and sketch recognition).
 - **Quick Start (3 steps):**
-  1. Run `SwAiAssistant-Setup-1.0.0.exe` and finish the wizard (if Windows SmartScreen warns about an unsigned binary, verify the SHA-256 on the [release page](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) and click **More info → Run anyway**).
+  1. Run `SwAiAssistant-Setup-1.0.0.exe`, approve the UAC administrator prompt (required by 64-bit SolidWorks for `HKLM64` add-in discovery), and finish the wizard (if Windows SmartScreen warns about an unsigned binary, verify the SHA-256 on the [release page](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) and click **More info → Run anyway**).
   2. Restart SolidWorks and open **AI Modeling Assistant (AI 建模助手)** in the right Task Pane.
   3. On the welcome screen, select a provider (12 presets + custom OpenAI-compatible URL), enter your API key and model name, and click **Test & save**.
 - **Safety & Uninstall:** Never closes or overwrites your own documents; API keys are DPAPI-encrypted locally in `%LOCALAPPDATA%\SwAiAssistant`; uninstall anytime from Windows **Settings → Apps**.

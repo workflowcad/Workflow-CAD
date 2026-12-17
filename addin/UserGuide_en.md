@@ -24,7 +24,7 @@ features and builds them in SolidWorks step by step; afterwards you can keep cha
 
 1. Download **`SwAiAssistant-Setup-1.0.0.exe`** from [GitHub Releases](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0).
    - *Unsigned binary notice*: If Windows SmartScreen warns *"Windows protected your PC"*, verify the SHA-256 checksum on the release page and click **More info → Run anyway**.
-2. Double-click the installer and follow the wizard. It installs **per-user by default (no administrator password needed)**; you can optionally choose *Install for all users* in the wizard.
+2. Double-click the installer, approve the UAC administrator prompt, and follow the wizard. Administrator privileges are required so 64-bit SolidWorks can discover the add-in under `HKLM64\SOFTWARE\SolidWorks\Addins` (installs to `C:\Program Files\SwAiAssistant` by default; runtime data is stored in `%LOCALAPPDATA%\SwAiAssistant`).
 3. Restart SolidWorks; **AI Modeling Assistant (AI 建模助手)** appears in the right Task Pane.
 4. On the first screen, click **Connect your AI model**: pick a preset (OpenAI, DeepSeek, Qwen/DashScope, Kimi, Zhipu, Hunyuan, SiliconFlow, Gemini, Claude, Volcano Ark, OpenRouter, local vLLM / Ollama) or enter your own Base URL, paste the API key and model name, and click **Test & save**.
    - The key is encrypted for your Windows account via DPAPI, stays on your computer, and is sent only to your configured Base URL. You can change it later under Settings ⚙️ → *My model*.
@@ -34,9 +34,9 @@ features and builds them in SolidWorks step by step; afterwards you can keep cha
 ### Option B: Portable ZIP / Enterprise batch deployment
 
 1. Download **`SwAiAssistant-1.0.0.zip`** from [GitHub Releases](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) and extract it to a permanent folder (e.g. `D:\Tools\SwAiAssistant`; do not move it afterwards).
-2. Right-click `install.ps1` → *Run with PowerShell* (without admin rights: `powershell -ExecutionPolicy Bypass -File install.ps1 -PerUser`).
+2. Right-click `install.ps1` → *Run with PowerShell* (prompts for administrator rights to register the 64-bit SolidWorks add-in in `HKLM64`).
 3. Restart SolidWorks and configure your model on the welcome screen.
-4. Uninstall with `uninstall.ps1` (add `-PerUser` if installed per user; `-RemoveData` also deletes `%LOCALAPPDATA%\SwAiAssistant`).
+4. Uninstall with `uninstall.ps1` (add `-RemoveData` to also delete `%LOCALAPPDATA%\SwAiAssistant`).
 
 Silent Setup commands:
 - Install: `SwAiAssistant-Setup-1.0.0.exe /VERYSILENT`

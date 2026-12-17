@@ -23,12 +23,12 @@
 
 | 文件 | 大小 | 适用场景 | 下载链接 |
 | --- | --- | --- | --- |
-| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **推荐**：一键向导安装，默认按当前用户安装（无需管理员权限） | [**前往下载（`addin-v1.0.0`）**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
+| **`SwAiAssistant-Setup-1.0.0.exe`** | 63.1 MB | **推荐**：一键向导安装（需管理员权限向 `HKLM64` 注册 64 位 SolidWorks 加载项） | [**前往下载（`addin-v1.0.0`）**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
 | **`SwAiAssistant-1.0.0.zip`** | 90.1 MB | 免安装向导（含 `install.ps1`）或企业批量部署 | [**前往下载（`addin-v1.0.0`）**](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) |
 
 - **环境要求**：Windows 10/11 x64 · SolidWorks 2025（中文版已完整验证，其他版本待验证）· Edge WebView2 运行时（缺失时安装程序自动静默安装）· 任意 OpenAI 兼容大模型 API（**需支持工具调用**，建议上下文 ≥ 64k，支持图片输入可开启截图自查与识图建模）。
 - **3 步快速上手**：
-  1. 双击运行 `SwAiAssistant-Setup-1.0.0.exe` 一路下一步完成安装（安装包暂未做商业代码签名，若 Windows SmartScreen 弹出提示，核对 [发布页](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) SHA-256 后点击 **“更多信息” → “仍要运行”**）。
+  1. 双击运行 `SwAiAssistant-Setup-1.0.0.exe`，允许管理员权限（64 位 SolidWorks 官方要求从 `HKLM64` 发现插件）后一路下一步完成安装（安装包暂未做商业代码签名，若 Windows SmartScreen 弹出提示，核对 [发布页](https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0) SHA-256 后点击 **“更多信息” → “仍要运行”**）。
   2. 重启 SolidWorks，在右侧任务窗格打开 **「AI 建模助手」**。
   3. 首次打开按引导选择服务（内置 12 个常用服务预设及自定义接口）、填入 API Key 与模型名，点击 **「测试并保存」** 即可开始建模。
 - **安全与卸载**：绝不关闭或覆盖用户打开的文档；API Key 通过 Windows DPAPI 加密存在本机 `%LOCALAPPDATA%\SwAiAssistant`；可在 Windows **「设置 → 应用」** 一键卸载。
